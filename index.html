@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的重訓助手 v3.2</title>
+    <title>我的重訓助手 v3.3</title>
     
-    <link rel="manifest" href="manifest.json?v=12">
-    <link rel="icon" type="image/png" href="icon.png?v=12" sizes="512x512">
-    <link rel="apple-touch-icon" href="icon.png?v=12">
+    <link rel="manifest" href="manifest.json?v=13">
+    <link rel="icon" type="image/png" href="icon.png?v=13" sizes="512x512">
+    <link rel="apple-touch-icon" href="icon.png?v=13">
     <meta name="theme-color" content="#3b82f6">
 
-    <!-- 🌟 引入 Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
@@ -30,7 +29,7 @@
         h2 { margin: 0; color: #0f172a; display: flex; align-items: center; gap: 8px; font-size: 22px; }
         .version-badge { background: #e2e8f0; color: #475569; font-size: 12px; padding: 2px 6px; border-radius: 12px; font-weight: normal; }
         h3 { margin: 0; color: #0f172a; }
-        .btn-settings { background: none; border: none; font-size: 24px; cursor: pointer; padding: 4px; }
+        .btn-settings { background: none; border: none; font-size: 22px; cursor: pointer; padding: 6px; }
 
         .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 16px; border: 1px solid var(--border); }
         .form-group { margin-bottom: 16px; position: relative; }
@@ -77,16 +76,23 @@
         .chart-container { position: relative; height: 250px; width: 100%; margin-bottom: 16px;}
         .stat-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 16px;}
         .stat-value { font-size: 24px; font-weight: bold; color: #15803d; }
-
-        /* 智慧建議專用樣式 */
         .smart-rec-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 8px; margin-top: 12px; font-size: 14px; color: #1e3a8a; line-height: 1.5; }
+
+        /* 器材編輯器專用列 */
+        .eq-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+        .eq-row input { flex: 3; padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+        .eq-row select { flex: 2; padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.2</span></h2>
-        <button class="btn-settings" onclick="toggleSettings(true)">⚙️</button>
+        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.3</span></h2>
+        <div>
+            <!-- 🌟 新增器材管理按鈕 -->
+            <button class="btn-settings" onclick="openEquipmentModal()" title="管理器材">🛠️</button>
+            <button class="btn-settings" onclick="toggleSettings(true)" title="系統設定">⚙️</button>
+        </div>
     </div>
 
     <!-- ==================== 📝 畫面 1：訓練紀錄 ==================== -->
@@ -127,16 +133,9 @@
 
     <!-- ==================== 📊 畫面 2：統計報表 ==================== -->
     <div id="viewReport" class="view-section">
-        
-        <!-- 🌟 新增：近七日運動情況與智慧建議 -->
         <div class="card">
             <h3>📅 近 7 日訓練分佈與建議</h3>
-            
-            <div id="smartRecommendation" class="smart-rec-box">
-                <!-- 系統智慧建議會顯示在這裡 -->
-                分析中...
-            </div>
-
+            <div id="smartRecommendation" class="smart-rec-box">分析中...</div>
             <div class="chart-container" style="height: 250px; margin-top: 16px;">
                 <canvas id="sevenDayBarChart"></canvas>
             </div>
@@ -169,13 +168,12 @@
         </div>
     </div>
 
-    <!-- ==================== 底部導覽列 ==================== -->
     <div class="bottom-nav">
         <div class="nav-item active" id="navRecord" onclick="switchTab('record')">📝 訓練紀錄</div>
         <div class="nav-item" id="navReport" onclick="switchTab('report')">📊 統計報表</div>
     </div>
 
-    <!-- ==================== 設定與備份 Modal ==================== -->
+    <!-- ==================== ⚙️ 設定 Modal ==================== -->
     <div class="modal-overlay" id="settingsModal">
         <div class="modal-content">
             <h3 style="margin-bottom: 16px;">⚙️ 系統設定</h3>
@@ -195,31 +193,53 @@
         </div>
     </div>
 
+    <!-- ==================== 🛠️ 器材管理 Modal ==================== -->
+    <div class="modal-overlay" id="equipmentModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h3 style="margin-bottom: 8px;">🛠️ 器材與部位管理</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;">修改名稱將同步更新歷史紀錄；指定部位將即時改變統計圖表與 AI 判斷。</p>
+            
+            <div id="equipmentListContainer" style="max-height: 50vh; overflow-y: auto; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 12px 0; margin-bottom: 16px;">
+                <!-- JS 動態產生列表 -->
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn-close" onclick="document.getElementById('equipmentModal').style.display='none'">取消</button>
+                <button class="btn-save-settings" onclick="saveEquipment()">儲存變更</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // 初始化與原有邏輯 (保持完整)
         const builtInHistory = [
             { date: "2026-06-09", item: "Abdominal Crunch", value: "36*12/12/38*12/12" },
             { date: "2026-06-09", item: "Standing Calf Raise", value: "115*12/125*13/13/12" },
-            { date: "2026-06-09", item: "Leg Extension", value: "47*12/12/49.5*12/13" },
             { date: "2026-06-08", item: "Diverging Lat Pulldown", value: "43*12*2/12右/12左/12右/12左/45×12右/12左" },
-            { date: "2026-06-08", item: "Crossover Machine", value: "35*12/12/12/12" },
             { date: "2026-06-07", item: "Chest Press", value: "35*12/12/40*12/12" }
         ];
 
-        let myRecords = JSON.parse(localStorage.getItem('gym_records')) || builtInHistory;
-        let allCombinedRecords = [...builtInHistory, ...myRecords];
-        let exerciseUniqueNames = [...new Set(allCombinedRecords.map(h => h.item))];
+        // 🌟 初始化架構優化：以本地紀錄為主體
+        let myRecords = JSON.parse(localStorage.getItem('gym_records'));
+        if (!myRecords || myRecords.length === 0) {
+            myRecords = [...builtInHistory];
+            localStorage.setItem('gym_records', JSON.stringify(myRecords));
+        }
+
+        let exerciseUniqueNames = [...new Set(myRecords.map(h => h.item))];
         let myKnowledgeBase = JSON.parse(localStorage.getItem('gym_knowledge_base')) || {};
         let geminiApiKey = localStorage.getItem('gym_gemini_key') || '';
         let historyLimit = parseInt(localStorage.getItem('gym_history_limit')) || 7;
+        
+        // 🌟 新增：自定義器材對應表
+        let customMapping = JSON.parse(localStorage.getItem('gym_custom_mapping')) || {};
+        const muscleCategories = ['胸部', '背部', '肩部', '手部/其他', '核心', '臀髖', '腿部'];
 
         let pieChartInst = null;
         let trendChartInst = null;
-        let barChartInst = null; // 新增柱狀圖變數
+        let barChartInst = null;
 
         window.onload = function() {
             document.getElementById('trainingDate').value = new Date().toISOString().split('T')[0];
-            if (!localStorage.getItem('gym_records')) localStorage.setItem('gym_records', JSON.stringify(myRecords));
             document.getElementById('apiKeyInput').value = geminiApiKey;
             document.getElementById('historyLimitInput').value = historyLimit;
             updateLogList(); setupAutocomplete(); setupBlurEvent();
@@ -231,13 +251,100 @@
             document.getElementById('viewRecord').className = (tab === 'record') ? 'view-section active' : 'view-section';
             document.getElementById('viewReport').className = (tab === 'report') ? 'view-section active' : 'view-section';
             
-            if (tab === 'report') { 
-                renderSevenDayChartAndRec(); // 🌟 呼叫新的七日柱狀圖與推薦功能
-                renderPieChart(); 
-                populateReportSelect(); 
-            }
+            if (tab === 'report') { renderSevenDayChartAndRec(); renderPieChart(); populateReportSelect(); }
         }
 
+        // ==================== 🛠️ 器材管理專屬邏輯 ====================
+        function openEquipmentModal() {
+            const container = document.getElementById('equipmentListContainer');
+            container.innerHTML = '';
+            
+            exerciseUniqueNames.sort().forEach(name => {
+                const currentCat = guessMuscle(name); // 抓取目前的部位
+                
+                const row = document.createElement('div');
+                row.className = 'eq-row';
+                
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.value = name;
+                nameInput.dataset.original = name; // 記住原本的名字，用來找歷史紀錄
+                
+                const catSelect = document.createElement('select');
+                muscleCategories.forEach(cat => {
+                    const opt = document.createElement('option');
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    if (cat === currentCat) opt.selected = true;
+                    catSelect.appendChild(opt);
+                });
+                
+                row.appendChild(nameInput);
+                row.appendChild(catSelect);
+                container.appendChild(row);
+            });
+            
+            document.getElementById('equipmentModal').style.display = 'flex';
+        }
+
+        function saveEquipment() {
+            const container = document.getElementById('equipmentListContainer');
+            const rows = container.children;
+            let recordsUpdated = false;
+            
+            for(let i=0; i<rows.length; i++) {
+                const nameInput = rows[i].children[0];
+                const catSelect = rows[i].children[1];
+                
+                const originalName = nameInput.dataset.original;
+                const newName = nameInput.value.trim();
+                const newCat = catSelect.value;
+                
+                if (newName && newName !== originalName) {
+                    // 1. 名字有改，去歷史紀錄裡全面取代
+                    myRecords.forEach(r => {
+                        if (r.item === originalName) { r.item = newName; recordsUpdated = true; }
+                    });
+                    
+                    // 2. 轉移 AI 知識庫
+                    if (myKnowledgeBase[originalName]) {
+                        myKnowledgeBase[newName] = myKnowledgeBase[originalName];
+                        delete myKnowledgeBase[originalName];
+                    }
+                    
+                    // 3. 更新客製化字典
+                    customMapping[newName] = newCat;
+                    delete customMapping[originalName];
+                } else if (newName === originalName) {
+                    // 名字沒改，只更新分類字典
+                    customMapping[originalName] = newCat;
+                }
+            }
+            
+            // 存檔
+            localStorage.setItem('gym_custom_mapping', JSON.stringify(customMapping));
+            if (recordsUpdated) {
+                localStorage.setItem('gym_records', JSON.stringify(myRecords));
+                localStorage.setItem('gym_knowledge_base', JSON.stringify(myKnowledgeBase));
+            }
+            
+            // 重新整理清單
+            exerciseUniqueNames = [...new Set(myRecords.map(h => h.item))];
+            
+            // 更新畫面
+            updateLogList();
+            if(document.getElementById('viewReport').classList.contains('active')) {
+                renderSevenDayChartAndRec();
+                renderPieChart();
+                populateReportSelect();
+                document.getElementById('itemReportContent').style.display = 'none';
+            }
+            
+            document.getElementById('equipmentModal').style.display = 'none';
+            alert('器材變更已儲存！歷史紀錄與統計圖表已同步更新。');
+        }
+
+        // ==================== CSV / 設定邏輯 ====================
         function exportCSV() {
             if (myRecords.length === 0) { alert("目前沒有紀錄可以匯出喔！"); return; }
             let csvContent = "\uFEFFDate,Item,Value\n";
@@ -247,15 +354,11 @@
                 csvContent += `"${r.date}","${itemEscaped}","${valueEscaped}"\n`;
             });
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement("a");
-            link.href = URL.createObjectURL(blob);
-            link.download = `重訓紀錄備份_${new Date().toISOString().split('T')[0]}.csv`;
-            link.click();
+            const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = `重訓紀錄備份_${new Date().toISOString().split('T')[0]}.csv`; link.click();
         }
 
         function importCSV(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+            const file = event.target.files[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 const rows = e.target.result.split(/\r?\n/);
@@ -279,21 +382,19 @@
                 }
                 myRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
                 localStorage.setItem('gym_records', JSON.stringify(myRecords));
-                allCombinedRecords = [...builtInHistory, ...myRecords];
-                exerciseUniqueNames = [...new Set(allCombinedRecords.map(h => h.item))];
+                exerciseUniqueNames = [...new Set(myRecords.map(h => h.item))];
                 updateLogList();
                 if(document.getElementById('viewReport').classList.contains('active')) {
                     renderSevenDayChartAndRec(); renderPieChart(); populateReportSelect(); renderItemReport();
                 }
                 document.getElementById('importFile').value = '';
-                alert(`匯入完成！\n新增：${importedCount} 筆\n略過：${skippedCount} 筆 (以本機為主)`);
+                alert(`匯入完成！\n新增：${importedCount} 筆\n略過：${skippedCount} 筆`);
                 toggleSettings(false);
             };
             reader.readAsText(file);
         }
 
         function toggleSettings(show) { document.getElementById('settingsModal').style.display = show ? 'flex' : 'none'; }
-        
         function saveSettings() {
             const key = document.getElementById('apiKeyInput').value.trim();
             const limit = parseInt(document.getElementById('historyLimitInput').value);
@@ -302,9 +403,7 @@
             toggleSettings(false); updateLogList(); alert('設定儲存成功！');
         }
 
-        const inputItem = document.getElementById('itemName');
-        const box = document.getElementById('suggestionBox');
-
+        const inputItem = document.getElementById('itemName'); const box = document.getElementById('suggestionBox');
         function setupAutocomplete() {
             inputItem.addEventListener('input', function() {
                 const val = this.value.trim().toLowerCase(); box.innerHTML = '';
@@ -315,19 +414,14 @@
                         const div = document.createElement('div'); div.textContent = match;
                         div.addEventListener('click', function() { inputItem.value = match; box.style.display = 'none'; processItemSelection(match); });
                         box.appendChild(div);
-                    });
-                    box.style.display = 'block';
+                    }); box.style.display = 'block';
                 } else { box.style.display = 'none'; }
             });
             document.addEventListener('click', function(e) { if (e.target !== inputItem) box.style.display = 'none'; });
         }
 
-        function setupBlurEvent() {
-            inputItem.addEventListener('blur', function() { setTimeout(() => { if (box.style.display !== 'block' && inputItem.value.trim() !== '') processItemSelection(inputItem.value.trim()); }, 150); });
-        }
-
+        function setupBlurEvent() { inputItem.addEventListener('blur', function() { setTimeout(() => { if (box.style.display !== 'block' && inputItem.value.trim() !== '') processItemSelection(inputItem.value.trim()); }, 150); }); }
         function processItemSelection(itemName) { checkLastRecord(itemName); fetchAIKnowledge(itemName); }
-
         function hideTips() { document.getElementById('historyTip').style.display = 'none'; document.getElementById('aiTipBox').style.display = 'none'; document.getElementById('aiTipContent').style.display = 'none'; document.getElementById('aiToggleIcon').textContent = '展開 🔽'; lastValueFound = ""; }
 
         let lastValueFound = "";
@@ -336,9 +430,7 @@
             const tipBox = document.getElementById('historyTip');
             if (lastRecord) { lastValueFound = lastRecord.value; document.getElementById('historyText').innerHTML = `⏱️ <b>上次紀錄 (${lastRecord.date})：</b><br>${lastValueFound}`; tipBox.style.display = 'block'; } else { tipBox.style.display = 'none'; }
         }
-
         function applyPastRecord() { if (lastValueFound) document.getElementById('recordValue').value = lastValueFound; }
-
         function toggleAiDetails() {
             const content = document.getElementById('aiTipContent'); const icon = document.getElementById('aiToggleIcon');
             if (content.style.display === 'none' && content.innerHTML !== '') { content.style.display = 'block'; icon.textContent = '收起 🔼'; } else { content.style.display = 'none'; icon.textContent = '展開 🔽'; }
@@ -347,11 +439,12 @@
         async function fetchAIKnowledge(itemName) {
             const aiBox = document.getElementById('aiTipBox'); const aiSummary = document.getElementById('aiShortSummary'); const aiContent = document.getElementById('aiTipContent');
             aiContent.style.display = 'none'; document.getElementById('aiToggleIcon').textContent = '展開 🔽';
+            
             const exactKey = Object.keys(myKnowledgeBase).find(k => k.toLowerCase() === itemName.toLowerCase());
             if (exactKey) { const info = myKnowledgeBase[exactKey]; aiSummary.innerHTML = `💡 ${info.summary}`; aiContent.innerHTML = info.details; aiBox.style.display = 'block'; return; }
             if (!geminiApiKey) { aiSummary.innerHTML = `💡 請先設定 API 金鑰解鎖 AI 教練`; aiBox.style.display = 'block'; return; }
+            
             aiSummary.innerHTML = `⏳ AI 深度解析搜尋中...`; aiBox.style.display = 'block';
-
             try {
                 const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
                 const promptText = `我正在健身，動作名稱是「${itemName}」。請以繁體中文分析此動作，嚴格以 JSON 回傳三個 Key：
@@ -397,12 +490,17 @@
         }
 
         // ==================== 📊 數據統計引擎 ====================
-
-        // 🌟 更新分類字典：特別將臀/髖獨立出來，並處理腿部
+        
+        // 🌟 核心升級：先檢查「使用者自定義字典」，沒有才猜
         function guessMuscle(itemName) {
+            // 1. 優先使用使用者的自定義設定
+            if (customMapping[itemName]) return customMapping[itemName];
+
+            // 2. 其次使用 AI 的判斷
             const exactKey = Object.keys(myKnowledgeBase).find(k => k.toLowerCase() === itemName.toLowerCase());
             if (exactKey && myKnowledgeBase[exactKey].category) return myKnowledgeBase[exactKey].category;
             
+            // 3. 最後用關鍵字硬猜 (Fallback)
             const n = itemName.toLowerCase();
             if (n.includes('chest') || n.includes('fly') || n.includes('push')) return '胸部';
             if (n.includes('row') || n.includes('lat') || n.includes('pull')) return '背部';
@@ -413,99 +511,41 @@
             return '手部/其他';
         }
 
-        // --- 🌟 新功能：近七日堆疊柱狀圖與智慧推薦 ---
         function renderSevenDayChartAndRec() {
-            // 產生過去七天的日期標籤 (格式: MM/DD)
-            let dateLabels = [];
-            let fullDates = [];
+            let dateLabels = []; let fullDates = [];
             for (let i = 6; i >= 0; i--) {
-                let d = new Date();
-                d.setDate(d.getDate() - i);
+                let d = new Date(); d.setDate(d.getDate() - i);
                 let isoStr = d.toISOString().split('T')[0];
-                fullDates.push(isoStr);
-                dateLabels.push(isoStr.substring(5)); // 只取 MM-DD
+                fullDates.push(isoStr); dateLabels.push(isoStr.substring(5));
             }
-
-            // 定義追蹤的重點部位與對應顏色
             const categories = [
-                { id: '胸部', color: '#ef4444' },
-                { id: '背部', color: '#3b82f6' },
-                { id: '肩部', color: '#f59e0b' },
-                { id: '手部/其他', color: '#64748b' },
-                { id: '核心', color: '#8b5cf6' },
-                { id: '臀髖', color: '#ec4899' },
-                { id: '腿部', color: '#10b981' }
+                { id: '胸部', color: '#ef4444' }, { id: '背部', color: '#3b82f6' }, { id: '肩部', color: '#f59e0b' },
+                { id: '手部/其他', color: '#64748b' }, { id: '核心', color: '#8b5cf6' }, { id: '臀髖', color: '#ec4899' }, { id: '腿部', color: '#10b981' }
             ];
-
-            // 初始化資料結構 [ [0,0,0,0,0,0,0], [0,0,0,0,0,0,0], ... ]
-            let chartDatasets = categories.map(cat => {
-                return {
-                    label: cat.id,
-                    data: new Array(7).fill(0),
-                    backgroundColor: cat.color
-                };
-            });
-
-            // 目標強化的重點部位統計總次數 (專門用來計算推薦)
+            let chartDatasets = categories.map(cat => { return { label: cat.id, data: new Array(7).fill(0), backgroundColor: cat.color }; });
             let targetFocusCounts = { '胸部': 0, '背部': 0, '肩部': 0, '手部/其他': 0, '核心': 0, '臀髖': 0 };
 
-            // 統計資料
             myRecords.forEach(r => {
                 let dayIndex = fullDates.indexOf(r.date);
                 if (dayIndex !== -1) {
                     let cat = guessMuscle(r.item);
                     let ds = chartDatasets.find(d => d.label === cat);
-                    if (ds) {
-                        ds.data[dayIndex] += 1; // 該天該部位次數 +1
-                    }
-                    
-                    // 記錄重點強化的部位 (刻意排除腿部)
-                    if (targetFocusCounts[cat] !== undefined) {
-                        targetFocusCounts[cat] += 1;
-                    }
+                    if (ds) ds.data[dayIndex] += 1;
+                    if (targetFocusCounts[cat] !== undefined) targetFocusCounts[cat] += 1;
                 }
             });
 
-            // 繪製堆疊柱狀圖
             if (barChartInst) barChartInst.destroy();
             const ctx = document.getElementById('sevenDayBarChart').getContext('2d');
-            barChartInst = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: dateLabels,
-                    datasets: chartDatasets
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
-                    scales: {
-                        x: { stacked: true, grid: { display: false } },
-                        y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 } }
-                    }
-                }
-            });
+            barChartInst = new Chart(ctx, { type: 'bar', data: { labels: dateLabels, datasets: chartDatasets }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } }, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 } } } } });
 
-            // 計算智慧建議：找出這七天內，目標重點部位中「練最少」的
-            let leastTrainedGroup = '';
-            let minCount = Infinity;
-            for (let group in targetFocusCounts) {
-                if (targetFocusCounts[group] < minCount) {
-                    minCount = targetFocusCounts[group];
-                    leastTrainedGroup = group;
-                }
-            }
-
-            // 產生建議文字
+            let leastTrainedGroup = ''; let minCount = Infinity;
+            for (let group in targetFocusCounts) { if (targetFocusCounts[group] < minCount) { minCount = targetFocusCounts[group]; leastTrainedGroup = group; } }
             const recBox = document.getElementById('smartRecommendation');
-            if (minCount === 0) {
-                recBox.innerHTML = `💡 <b>今日重點建議：</b><br>在近一週的紀錄中，你似乎還沒有針對 <b>「${leastTrainedGroup}」</b> 進行訓練。建議今天可以把它加入課表，保持上半身與核心的均衡發展喔！`;
-            } else {
-                recBox.innerHTML = `💡 <b>今日重點建議：</b><br>這七天內，你針對 <b>「${leastTrainedGroup}」</b> 的訓練頻率相對較低 (僅 ${minCount} 個動作)。今天若有餘裕，不妨多挑幾個這個部位的器械來強化！`;
-            }
+            if (minCount === 0) { recBox.innerHTML = `💡 <b>今日重點建議：</b><br>在近一週的紀錄中，你似乎還沒有針對 <b>「${leastTrainedGroup}」</b> 進行訓練。建議今天可以把它加入課表，保持均衡發展喔！`; } 
+            else { recBox.innerHTML = `💡 <b>今日重點建議：</b><br>這七天內，你針對 <b>「${leastTrainedGroup}」</b> 的訓練頻率相對較低。今天若有餘裕，不妨挑幾個這部位的器械來強化！`; }
         }
 
-        // --- 報表其他功能 ---
         function renderPieChart() {
             const sevenDaysAgo = new Date(); sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
             const recentRecords = myRecords.filter(r => new Date(r.date) >= sevenDaysAgo);
