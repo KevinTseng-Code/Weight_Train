@@ -1,0 +1,506 @@
+{
+  "version": 1,
+  "folderId": "1rsR_ACy0kaZdkCS1aWKJ4LMLWfSFmE-d",
+  "media": [
+    {
+      "id": "1vMasNgA357WfM-JL_l-t2rFLViQLVvgu",
+      "name": "VID20261021135115.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "",
+      "items": [],
+      "title": "非重訓影片（LCD 觸控螢幕測試）",
+      "note": "Waveshare 5 吋 DSI LCD 測試影片",
+      "ignored": true
+    },
+    {
+      "id": "1Oq9F3aA9S9ykSEsGiLTBn5wKR5X9mTrQ",
+      "name": "VID20261118195536.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "",
+      "items": [],
+      "title": "非重訓影片（德國聖誕市集）",
+      "note": "戶外街景隨拍",
+      "ignored": true
+    },
+    {
+      "id": "1VobVzAzue6iyt-O809LzDKBVgaxM2xga",
+      "name": "line_96511133623026.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Squat Lunge"
+      ],
+      "title": "啞鈴原地分腿蹲／弓箭步蹲",
+      "note": "雙手垂持啞鈴分腿站姿，身體垂直下蹲至後膝接近地面再推起。",
+      "ignored": false
+    },
+    {
+      "id": "1GrY_95tIq7ispvtxJMZw2FhiNuVH1xwS",
+      "name": "line_96514050289483.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Foam Rolling - Quads"
+      ],
+      "title": "按摩滾筒大腿前側放鬆",
+      "note": "俯臥前臂撐地，以顆粒滾筒前後滾壓放鬆股四頭肌（熱身／收操）。",
+      "ignored": false
+    },
+    {
+      "id": "1fWCvj8v64Gmko1Ao9QfTYUyQM7_iXkxd",
+      "name": "line_96516180129794.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "Dead Bug with Foam Roller"
+      ],
+      "title": "滾筒死蟲式單腳直腿抬舉",
+      "note": "仰臥雙手持滾筒頂住屈膝大腿維持核心張力，對側直腿反覆上抬控制下放。",
+      "ignored": false
+    },
+    {
+      "id": "1WA3OH1E-CHTxzoktGFoyg3-o3-3ZulG_",
+      "name": "line_96542877649368.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "胸部",
+      "items": [
+        "Inclined Chest Press Circular"
+      ],
+      "title": "Panatta 上斜圓弧胸推（節奏引導）",
+      "note": "微斜椅背，雙手握獨立把手向前上方內聚圓弧推舉並緩慢回放。",
+      "ignored": false
+    },
+    {
+      "id": "1feKnwDDnf4MjnjV22s6Gs-53EBiVXcmB",
+      "name": "line_96549135190355.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "肩部",
+      "items": [
+        "Shoulder Press"
+      ],
+      "title": "插銷式坐姿肩推（中立對握）",
+      "note": "直立坐姿採前側對握垂直上推；教練提醒下放不過深與肩部外旋控制。",
+      "ignored": false
+    },
+    {
+      "id": "1pWNoM3eIetLZbhQbLcEZ23yaC2O1Qvkj",
+      "name": "line_96582774168675.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Hoist Leg Extension",
+        "Leg Extension"
+      ],
+      "title": "HOIST 連動腿部伸展機（1）",
+      "note": "坐姿滾筒靠於腳踝前側，伸直膝關節踢起訓練股四頭肌，座椅同步微幅後傾。",
+      "ignored": false
+    },
+    {
+      "id": "1NLvawBBT59cIITMGHK0VGcvYpokz94eS",
+      "name": "line_96584962481174.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "肩部",
+      "items": [
+        "Rear deltoid",
+        "Rear Delt",
+        "Row/Rear Deltoid"
+      ],
+      "title": "機械式反向飛鳥（後三角）",
+      "note": "面向靠墊坐姿、雙臂水平外展後拉；教練指點後三角肌發力。",
+      "ignored": false
+    },
+    {
+      "id": "1VTL-Z0I5rLE4b1xoUYJ8V9t-rY0MnpgA",
+      "name": "line_96588977407735.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "手部/其他",
+      "items": [
+        "三頭下拉"
+      ],
+      "title": "滑輪繩索三頭肌下壓",
+      "note": "站姿微靠背墊、上臂貼緊身體固定手肘，雙手握繩索向下伸肘壓直，保持沉肩。",
+      "ignored": false
+    },
+    {
+      "id": "1LM7Vjc5sujbB9ehyGuuLcICUpwYitvZD",
+      "name": "line_96613347820122.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "臀髖",
+      "items": [
+        "Single-Leg Hip Thrust",
+        "Hip Thrust"
+      ],
+      "title": "單腳徒手臀推（平板椅）",
+      "note": "上背靠平板重訓椅、單腳踩地支撐將骨盆頂起至水平後控制下放。",
+      "ignored": false
+    },
+    {
+      "id": "1omgZYVN9v-RFUtXL-jtdj0pliFeWRHrX",
+      "name": "line_96616394547673.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "臀髖",
+      "items": [
+        "Hip Thrust"
+      ],
+      "title": "機械掛片式臀推機",
+      "note": "雙腳踩斜踏板、骨盆抵住滾筒護墊，臀大肌發力向上頂起髖部至水平。",
+      "ignored": false
+    },
+    {
+      "id": "1oktvEc-mkPHmtPRyc_FXcPzGPS_UihSK",
+      "name": "line_96619386869026.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "AB Crunch Bench",
+        "AB Crunch",
+        "Abdominal Crunch"
+      ],
+      "title": "Technogym 捲腹機／捲腹椅",
+      "note": "仰靠斜背墊、雙手握頭側把手，收縮腹直肌向前捲起至頂峰收縮後緩慢回放。",
+      "ignored": false
+    },
+    {
+      "id": "1l3lJUo5XvtcflevdB0tx0rnTjYrBw5Sr",
+      "name": "line_96623168325066.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Leg Press",
+        "腿推"
+      ],
+      "title": "45 度掛片式腿推機",
+      "note": "仰躺斜椅雙腳踩踏板，控制離心緩慢屈膝下放再斜向上推起（膝蓋不鎖死）。",
+      "ignored": false
+    },
+    {
+      "id": "1xx6-f8_ZQZvnxWzqUMI1r2Mvj7I8i21r",
+      "name": "line_96659303301615.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "TRX Squat"
+      ],
+      "title": "TRX 懸吊輔助深蹲",
+      "note": "雙手握 TRX 握把輔助平衡，保持挺胸進行全幅度深蹲。",
+      "ignored": false
+    },
+    {
+      "id": "1pMitYiNgDTGDmBdFre-QrZzF72s9rEtw",
+      "name": "line_96661886623176.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Squat Lunge"
+      ],
+      "title": "TRX 單腿後跨弓箭步接抬膝",
+      "note": "雙手扶 TRX 輔助平衡，單腳後跨下蹲起身後順勢將後腳往前上方抬膝。",
+      "ignored": false
+    },
+    {
+      "id": "11xdvtPoG_Zt9tLSP-m9hsRmKe6hDZo-w",
+      "name": "line_96664604831092.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "臀髖",
+      "items": [
+        "Double Kettlebell Swing"
+      ],
+      "title": "雙壺鈴擺盪（髖鉸鏈）",
+      "note": "寬站距雙手持壺鈴，髖鉸鏈後折再以臀部爆發伸髖往前擺盪（「屁股用力蹬」）。",
+      "ignored": false
+    },
+    {
+      "id": "1icWAN5iGETEDr9rdcDY7lp-oHDRBNJDZ",
+      "name": "line_96666776520675.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Squat Lunge"
+      ],
+      "title": "TRX ＋ 單手壺鈴側弓箭步蹲",
+      "note": "單手前架持壺鈴、另一手拉 TRX，向側面大步跨出下蹲再蹬回。",
+      "ignored": false
+    },
+    {
+      "id": "1iI_l1gaY5hJqJ_LJKqEa9xlLwIasmp67",
+      "name": "line_96668430151351.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Squat Lunge"
+      ],
+      "title": "TRX 徒手側弓箭步蹲",
+      "note": "雙手拉 TRX 輔助平衡，向側面跨步下蹲（一膝彎曲、另腿伸直）再推回。",
+      "ignored": false
+    },
+    {
+      "id": "1mqcOGbcWZkHvubGpSB1wVtwb_9WSsRg5",
+      "name": "line_96703344458317.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "肩部",
+      "items": [
+        "Hoist Lateral Raise",
+        "Lateral Raise"
+      ],
+      "title": "HOIST 坐姿側平舉機",
+      "note": "面向機台坐姿，雙肘貼靠兩側軟墊向旁平舉外展至與肩同高後緩慢下放。",
+      "ignored": false
+    },
+    {
+      "id": "1WKvt3gU_0KEqpB4E7QerCTao97vWt25m",
+      "name": "line_96703398267536.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "胸部",
+      "items": [
+        "Inclined Chest Press Circular"
+      ],
+      "title": "Panatta 上斜圓弧胸推（教練護槓）",
+      "note": "約 45 度上斜椅背左右分動匯聚推舉，教練後方護槓與調整椅墊。",
+      "ignored": false
+    },
+    {
+      "id": "1_NWbUgFN5KOTJ-lzoVcqDNp0OMpr0egO",
+      "name": "line_96711063184668.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "背部",
+      "items": [
+        "Dip/Chin Assist"
+      ],
+      "title": "輔助引體向上（窄距對握）",
+      "note": "雙膝跪於配重輔助墊，窄距對握上方平行把手垂直向上拉起。",
+      "ignored": false
+    },
+    {
+      "id": "1HbHMSrGTQt7ppD2aiPFmujJUAtr6YGfQ",
+      "name": "line_96745552797780.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "肩部",
+      "items": [
+        "Hoist Shoulder Press",
+        "Shoulder Press"
+      ],
+      "title": "HOIST 連動肩部推舉機",
+      "note": "坐姿雙手對握垂直上推，推舉時座椅隨 ROC-IT 機構微幅連動後傾。",
+      "ignored": false
+    },
+    {
+      "id": "1NN-R6uNT591oWEmJUQc3YufX7qt8_Yfr",
+      "name": "line_96747976032675.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Hoist Leg Extension",
+        "Leg Extension"
+      ],
+      "title": "HOIST 連動腿部伸展機（2）",
+      "note": "坐姿雙腿前踢伸展訓練股四頭肌，緩慢控制下放。",
+      "ignored": false
+    },
+    {
+      "id": "17lGPnU6d0jj2xnIypOretulIqdHKhZMp",
+      "name": "line_96750893659965.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "SLR舉腿架"
+      ],
+      "title": "垂直支撐屈膝抬腿架（下腹）",
+      "note": "雙前臂撐護墊懸空身體，雙腿微屈反覆將膝蓋上抬至腰腹高度再控制下放。",
+      "ignored": false
+    },
+    {
+      "id": "1Th5M1q2_BkP8E5NkOckcPHd-cctElhf1",
+      "name": "line_96753841693245.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "Hoist Abdominals"
+      ],
+      "title": "HOIST 坐姿連動捲腹機",
+      "note": "雙手握頭側握把、小腿勾下方滾筒，腹部發力前捲且座椅微幅聯動。",
+      "ignored": false
+    },
+    {
+      "id": "1POGmektrXPMSl9VCX-grZlsg_Q4u_DUh",
+      "name": "line_96935517664374.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "臀髖",
+      "items": [
+        "Single-Arm Kettlebell Swing"
+      ],
+      "title": "單手壺鈴擺盪（髖鉸鏈）",
+      "note": "單手持壺鈴進行髖鉸鏈擺盪；教練提醒「不要蹲太多」，以臀部驅動為主。",
+      "ignored": false
+    },
+    {
+      "id": "19RVNHH_iDo_Uri_NpOnOlrMPvekh4TV9",
+      "name": "line_96938169691925.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "肩部",
+      "items": [
+        "TRX Y Deltoid Fly"
+      ],
+      "title": "TRX Y 字飛鳥（後中三角）",
+      "note": "面向錨點身體後傾，雙臂打直斜向上拉開成 Y 字將身體拉起。",
+      "ignored": false
+    },
+    {
+      "id": "1oh8Yv3F4bzeFoOHo29eUgud8CtM7bKtm",
+      "name": "line_96940738810883.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "TRX Plank Jack & Crunch"
+      ],
+      "title": "TRX 懸吊棒式開合接捲腹",
+      "note": "雙腳套 TRX 前臂撐地，交替進行雙腿開合與屈膝向胸口捲腹收腿（肚子縮緊）。",
+      "ignored": false
+    },
+    {
+      "id": "1QkRMo_NWnh8W16trB8tP4MYXWS2moKmz",
+      "name": "line_96943376960934.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "肩部",
+      "items": [
+        "Single-Arm Kettlebell Push Press"
+      ],
+      "title": "單手壺鈴借力肩推",
+      "note": "單手前架式持壺鈴，雙膝微蹲蓄力蹬伸後垂直推舉過頭鎖定。",
+      "ignored": false
+    },
+    {
+      "id": "1zA528vDyiuu3S1UcD9Lc7K_shVC5Ch38",
+      "name": "line_96949590578848.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "背部",
+      "items": [
+        "Hoist Lat Pulldown",
+        "Lat Pulldown"
+      ],
+      "title": "HOIST 連動高位下拉",
+      "note": "雙腿固定於圓筒護墊下，下拉時座椅隨 ROC-IT 機構微幅後仰。",
+      "ignored": false
+    },
+    {
+      "id": "1RBpCumugl9rA2KOCmEjPWMtkPZelQBKG",
+      "name": "line_96953733303065.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "背部",
+      "items": [
+        "Seated Row"
+      ],
+      "title": "Hammer Strength 站姿胸靠分動划船",
+      "note": "前後分腿站姿、胸口貼中央斜墊，雙手握弧形紅臂向兩側後方水平拉回。",
+      "ignored": false
+    },
+    {
+      "id": "1n0cznQzlqjInJnEmzkUnxwLiCkMfFMdF",
+      "name": "line_96958334716032.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "手部/其他",
+      "items": [
+        "Biceps Curl",
+        "肱二頭肌"
+      ],
+      "title": "Hammer Strength 坐姿二頭彎舉機",
+      "note": "上臂貼靠斜牧師墊，反握獨立把手向上彎舉收縮肱二頭肌再緩慢下放。",
+      "ignored": false
+    },
+    {
+      "id": "1qqEJqDBgJLjUvS-5SAiM7NxwkbA0xdDh",
+      "name": "line_96977533564202.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "Standing Torso Lateral Flexion"
+      ],
+      "title": "站姿軀幹左右側彎（活動度評估）",
+      "note": "徒手站姿左右側彎短暫停留，用於脊柱側屈活動度檢測／伸展。",
+      "ignored": false
+    },
+    {
+      "id": "1DCN0ZJgcAKaU8RmXyTPMiKyoVubGaNz_",
+      "name": "line_96979594571389.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "Standing Forward Bend & Extension"
+      ],
+      "title": "站姿前彎與後仰（活動度評估）",
+      "note": "徒手站姿體前彎觸地與雙手上舉後仰伸展，用於脊柱前後活動度檢測。",
+      "ignored": false
+    },
+    {
+      "id": "1K0Qen4UWbYFsurcWQBYAJzLUqhXKzNbj",
+      "name": "line_96983251805189.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "腿部",
+      "items": [
+        "Overhead Squat"
+      ],
+      "title": "徒手過頭深蹲（動作評估）",
+      "note": "雙手高舉過頭依教練口令執行正面、側面、背面各 3 下深蹲評估。",
+      "ignored": false
+    },
+    {
+      "id": "11GUlMZ592-Y7DCebnDT52up8j7zmQr-9",
+      "name": "line_96988229685396.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "Standing Thoracic Rotation"
+      ],
+      "title": "站姿胸椎旋轉（活動度評估）",
+      "note": "雙手抱胸站立、下半身固定，依口令左右旋轉軀幹測試胸椎活動度。",
+      "ignored": false
+    },
+    {
+      "id": "1jS9yKQ2S7yM-M5gXvUoYunIQoKKED_xP",
+      "name": "line_96990788244718.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "Dead Bug"
+      ],
+      "title": "死蟲式（核心抗伸展）",
+      "note": "仰臥桌面腿姿勢，維持下背貼地交替伸展對側手臂與腿部。",
+      "ignored": false
+    },
+    {
+      "id": "1O49KVmj9JQ9ZL5OSsS4gVc6a2wkCkq7t",
+      "name": "line_96994455452372.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "Quadruped Rock-Back"
+      ],
+      "title": "四足跪姿拱背後移",
+      "note": "四足跪姿拱起上背撐開肩胛、維持核心張力，臀部緩慢向腳跟後移再推回。",
+      "ignored": false
+    },
+    {
+      "id": "15yFq2j2IBjvPI4zl6eBMQ3nUcyUuTK6H",
+      "name": "line_96999758278568.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "核心",
+      "items": [
+        "BOSU Ball Bear Plank"
+      ],
+      "title": "BOSU 半圓平衡球懸膝棒式",
+      "note": "雙前臂撐於 BOSU 球面、雙膝微離地懸空，維持背部微拱與腹部持續發力。",
+      "ignored": false
+    },
+    {
+      "id": "1n2RM47-_9PgkC7Lu7qxYSYoPqpFDT8jG",
+      "name": "line_97007046490753.mp4",
+      "mimeType": "video/mp4",
+      "muscle": "背部",
+      "items": [
+        "Prone Dumbbell T-Raise"
+      ],
+      "title": "俯臥啞鈴 T 字舉（中背／肩胛後收）",
+      "note": "俯臥瑜珈墊雙臂展平呈 T 字抬起；教練提醒沉肩不聳肩、集中中背肩胛後收。",
+      "ignored": false
+    }
+  ]
+}

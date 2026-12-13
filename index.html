@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的重訓助手 v3.5</title>
+    <title>我的重訓助手 v3.6</title>
     
     <link rel="manifest" href="manifest.json?v=14">
     <link rel="icon" type="image/png" href="icon.png?v=14" sizes="512x512">
@@ -25,11 +25,12 @@
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body { background-color: var(--bg); color: var(--text); margin: 0; padding: 16px; padding-bottom: 80px; }
         
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-        h2 { margin: 0; color: #0f172a; display: flex; align-items: center; gap: 8px; font-size: 22px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 6px; }
+        .header-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+        h2 { margin: 0; color: #0f172a; display: flex; align-items: center; gap: 6px; font-size: 20px; white-space: nowrap; }
         .version-badge { background: #e2e8f0; color: #475569; font-size: 12px; padding: 2px 6px; border-radius: 12px; font-weight: normal; }
         h3 { margin: 0; color: #0f172a; }
-        .btn-settings { background: none; border: none; font-size: 22px; cursor: pointer; padding: 6px; }
+        .btn-settings { background: none; border: none; font-size: 20px; cursor: pointer; padding: 5px; }
 
         .card { background: var(--card); border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 16px; border: 1px solid var(--border); }
         .form-group { margin-bottom: 16px; position: relative; }
@@ -90,13 +91,61 @@
         .secret-input-wrap input { flex: 1; }
         .masked-secret { -webkit-text-security: disc; }
         .btn-toggle-secret { background: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 16px; cursor: pointer; line-height: 1; }
+
+        /* 🎬 動作影片／影像示範樣式 */
+        .btn-settings-wrap { position: relative; display: inline-block; }
+        .badge-dot { position: absolute; top: 2px; right: 2px; background: #ef4444; color: white; font-size: 10px; font-weight: bold; min-width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 999px; padding: 0 4px; display: none; }
+        .media-tip { background-color: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; margin-bottom: 16px; display: none; font-size: 14px; color: #312e81; }
+        .media-header { padding: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: bold; gap: 8px; }
+        .media-content { padding: 12px; border-top: 1px dashed #a5b4fc; display: none; }
+        .media-empty-bar { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #475569; }
+        .btn-link-media { background: #6366f1; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+
+        .media-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; color: var(--text); }
+        .media-card:last-child { margin-bottom: 0; }
+        .media-card-title { font-weight: bold; font-size: 14px; color: #0f172a; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+        .media-card-meta { font-size: 12px; color: #64748b; margin-bottom: 8px; }
+        .media-card-note { font-size: 13px; color: #334155; background: #f8fafc; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; line-height: 1.5; }
+        .media-player-box { width: 100%; margin-bottom: 10px; }
+        .media-iframe { width: 100%; height: 340px; border: 0; border-radius: 8px; background: #0f172a; display: block; }
+        .media-img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; background: #0f172a; display: block; }
+        .btn-play-inline { width: 100%; background: #1e293b; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .media-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+        .media-chip { display: inline-flex; align-items: center; gap: 4px; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 999px; }
+        .media-chip button { background: none; border: none; color: #1e40af; font-weight: bold; cursor: pointer; padding: 0 2px; font-size: 13px; line-height: 1; }
+        .media-bind-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+        .media-bind-row select, .media-bind-row input { flex: 1; padding: 8px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; background: white; }
+        .btn-sm { border: none; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .btn-sm-primary { background: var(--primary); color: white; }
+        .btn-sm-success { background: #10b981; color: white; }
+        .btn-sm-muted { background: #e2e8f0; color: #475569; }
+        .btn-sm-danger { background: #fee2e2; color: #b91c1c; }
+
+        .btn-sync-drive { width: 100%; background: #2563eb; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+        .btn-sync-drive:disabled { opacity: 0.6; cursor: wait; }
+        .sync-status { font-size: 13px; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; display: none; line-height: 1.5; }
+        .sync-status.info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; display: block; }
+        .sync-status.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; display: block; }
+        .sync-status.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; display: block; }
+        .media-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+        .media-tab { flex: 1; padding: 8px 4px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-size: 13px; font-weight: bold; color: #475569; cursor: pointer; text-align: center; }
+        .media-tab.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+        .media-filter-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+        .media-filter-bar select, .media-filter-bar input { padding: 8px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; }
+        .quick-bind-banner { background: #fefce8; border: 1px solid #fde047; color: #854d0e; padding: 8px 10px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
+        .suggestion-row { display: flex; justify-content: space-between; align-items: center; }
+        .suggestion-badge { font-size: 12px; color: #6366f1; margin-left: 8px; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.5</span></h2>
-        <div>
+        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.6</span></h2>
+        <div class="header-actions">
+            <span class="btn-settings-wrap">
+                <button class="btn-settings" onclick="openMediaModal()" title="動作影片庫與 Drive 同步">🎬</button>
+                <span class="badge-dot" id="mediaPendingBadge"></span>
+            </span>
             <button class="btn-settings" onclick="openEquipmentModal()" title="管理器材">🛠️</button>
             <button class="btn-settings" onclick="toggleSettings(true)" title="系統設定">⚙️</button>
         </div>
@@ -120,6 +169,17 @@
                     <span class="ai-toggle" id="aiToggleIcon">展開 🔽</span>
                 </div>
                 <div class="ai-content" id="aiTipContent"></div>
+            </div>
+            <div class="media-tip" id="mediaTipBox">
+                <div class="media-header" id="mediaTipHeader" onclick="toggleMediaTipDetails()">
+                    <span class="ai-summary" id="mediaTipSummary">🎬 動作示範影片</span>
+                    <span class="ai-toggle" id="mediaToggleIcon">展開 🔽</span>
+                </div>
+                <div class="media-content" id="mediaTipContent"></div>
+                <div class="media-empty-bar" id="mediaEmptyBar" style="display: none;">
+                    <span>🎬 此項目尚無對應的示範影片／影像</span>
+                    <button type="button" class="btn-link-media" onclick="openMediaModalForCurrentItem()">從影片庫對應</button>
+                </div>
             </div>
             <div class="history-tip" id="historyTip">
                 <div id="historyText"></div>
@@ -192,12 +252,30 @@
                     <button type="button" class="btn-toggle-secret" id="toggleApiKeyBtn" onclick="toggleApiKeyVisibility()" title="顯示或隱藏金鑰">👁️</button>
                 </div>
             </div>
-            <hr style="margin: 20px 0 16px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+            <hr style="margin: 18px 0 14px 0; border: 0; border-top: 1px dashed #cbd5e1;">
+            <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #334155;">☁️ Google Drive 影片庫設定</h4>
+            <div class="form-group">
+                <label>Google Drive 資料夾 ID 或連結</label>
+                <input type="text" id="driveFolderInput" name="drive_folder_id" placeholder="貼上資料夾連結或 ID" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            </div>
+            <div class="form-group">
+                <label>Google Drive API Key（選填，留空預設沿用上方 Gemini Key）</label>
+                <div class="secret-input-wrap">
+                    <input type="text" id="driveApiKeyInput" class="masked-secret" name="drive_api_token" placeholder="留空則使用 Gemini API Key" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+                    <button type="button" class="btn-toggle-secret" id="toggleDriveKeyBtn" onclick="toggleDriveKeyVisibility()" title="顯示或隱藏金鑰">👁️</button>
+                </div>
+            </div>
+            <hr style="margin: 18px 0 14px 0; border: 0; border-top: 1px dashed #cbd5e1;">
             <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #334155;">💾 資料備份與還原</h4>
-            <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+            <div style="display: flex; gap: 8px; margin-bottom: 10px;">
                 <button class="btn-export" onclick="exportCSV()">匯出 CSV</button>
                 <input type="file" id="importFile" accept=".csv" style="display: none;" onchange="importCSV(event)">
                 <button class="btn-import" onclick="document.getElementById('importFile').click()">匯入 CSV</button>
+            </div>
+            <div style="display: flex; gap: 8px; margin-bottom: 20px;">
+                <button class="btn-export" style="background:#0ea5e9;" onclick="exportFullJSON()">完整備份 JSON</button>
+                <input type="file" id="importJsonFile" accept=".json" style="display: none;" onchange="importFullJSON(event)">
+                <button class="btn-import" style="background:#8b5cf6;" onclick="document.getElementById('importJsonFile').click()">還原 JSON</button>
             </div>
             <div class="modal-buttons">
                 <button class="btn-close" onclick="toggleSettings(false)">取消</button>
@@ -226,6 +304,48 @@
         </div>
     </div>
 
+    <!-- ==================== 🎬 動作影片庫與 Drive 同步 Modal ==================== -->
+    <div class="modal-overlay" id="mediaModal">
+        <div class="modal-content" style="max-width: 540px;">
+            <h3 style="margin-bottom: 8px;">🎬 動作影片庫 &amp; Drive 同步</h3>
+            <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 12px;">影片保留於原本 Google Drive 資料夾，可於頁內直接播放並自由選擇對應器材名稱。</p>
+
+            <button type="button" class="btn-sync-drive" id="btnSyncDrive" onclick="syncFromGoogleDrive()">🔄 檢查 Google Drive 新增影像與影片</button>
+            <div class="sync-status" id="driveSyncStatus"></div>
+
+            <div class="quick-bind-banner" id="quickBindBanner">
+                <span id="quickBindText"></span>
+                <button type="button" class="btn-sm btn-sm-muted" onclick="clearQuickBindTarget()">結束挑選</button>
+            </div>
+
+            <div class="media-tabs">
+                <button type="button" class="media-tab active" id="tabMediaUnmapped" onclick="switchMediaTab('unmapped')">🆕 待對應 (0)</button>
+                <button type="button" class="media-tab" id="tabMediaMapped" onclick="switchMediaTab('mapped')">📚 已對應 (0)</button>
+                <button type="button" class="media-tab" id="tabMediaIgnored" onclick="switchMediaTab('ignored')">🚫 已忽略 (0)</button>
+            </div>
+
+            <div class="media-filter-bar" id="mediaFilterBar" style="display: none;">
+                <select id="mediaMuscleFilter" onchange="renderMediaModalList()" style="flex: 2;">
+                    <option value="">全部部位</option>
+                    <option value="胸部">胸部</option>
+                    <option value="背部">背部</option>
+                    <option value="肩部">肩部</option>
+                    <option value="手部/其他">手部/其他</option>
+                    <option value="核心">核心</option>
+                    <option value="臀髖">臀髖</option>
+                    <option value="腿部">腿部</option>
+                </select>
+                <input type="text" id="mediaSearchFilter" placeholder="搜尋器材或動作..." oninput="renderMediaModalList()" autocomplete="off" style="flex: 3;">
+            </div>
+
+            <div id="mediaModalList" style="max-height: 54vh; overflow-y: auto; padding-right: 2px; margin-bottom: 12px;"></div>
+
+            <div class="modal-buttons">
+                <button class="btn-close" onclick="closeMediaModal()">關閉</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const builtInHistory = [
             { date: "2026-06-09", item: "Abdominal Crunch", value: "36*12/12/38*12/12" },
@@ -248,6 +368,15 @@
         let customMapping = JSON.parse(localStorage.getItem('gym_custom_mapping')) || {};
         const muscleCategories = ['胸部', '背部', '肩部', '手部/其他', '核心', '臀髖', '腿部'];
 
+        // ==================== 🎬 動作影片庫與 Google Drive 設定 ====================
+        const DEFAULT_DRIVE_FOLDER_ID = '1rsR_ACy0kaZdkCS1aWKJ4LMLWfSFmE-d';
+        let driveFolderId = localStorage.getItem('gym_drive_folder_id') || DEFAULT_DRIVE_FOLDER_ID;
+        let driveApiKey = localStorage.getItem('gym_drive_api_key') || '';
+        let mediaLibrary = JSON.parse(localStorage.getItem('gym_media_library')) || {};
+        let currentMediaItem = '';
+        let activeMediaTab = 'unmapped';
+        let quickBindTargetItem = '';
+
         let pieChartInst = null;
         let trendChartInst = null;
         let barChartInst = null;
@@ -259,7 +388,10 @@
             document.getElementById('trainingDate').value = new Date().toISOString().split('T')[0];
             document.getElementById('apiKeyInput').value = geminiApiKey;
             document.getElementById('historyLimitInput').value = historyLimit;
+            document.getElementById('driveFolderInput').value = driveFolderId;
+            document.getElementById('driveApiKeyInput').value = driveApiKey;
             updateLogList(); setupAutocomplete(); setupBlurEvent();
+            loadDefaultMediaManifest();
         };
 
         // 🌟 智慧換日機制：App 從背景切換回來時，如果是「新的一天」，自動將日期改為今天
@@ -366,6 +498,7 @@
                     myRecords.forEach(r => { if (r.item === originalName) { r.item = newName; recordsUpdated = true; } });
                     if (myKnowledgeBase[originalName]) { myKnowledgeBase[newName] = myKnowledgeBase[originalName]; delete myKnowledgeBase[originalName]; }
                     customMapping[newName] = newCat; delete customMapping[originalName];
+                    renameEquipmentInMediaLibrary(originalName, newName);
                 } else if (originalName === newName) {
                     // 2. 名字沒改，可能改了部位分類
                     customMapping[newName] = newCat;
@@ -453,9 +586,16 @@
 
         function toggleSettings(show) {
             document.getElementById('settingsModal').style.display = show ? 'flex' : 'none';
-            if (!show) {
+            if (show) {
+                document.getElementById('apiKeyInput').value = geminiApiKey;
+                document.getElementById('historyLimitInput').value = historyLimit;
+                document.getElementById('driveFolderInput').value = driveFolderId;
+                document.getElementById('driveApiKeyInput').value = driveApiKey;
+            } else {
                 document.getElementById('apiKeyInput').classList.add('masked-secret');
                 document.getElementById('toggleApiKeyBtn').textContent = '👁️';
+                document.getElementById('driveApiKeyInput').classList.add('masked-secret');
+                document.getElementById('toggleDriveKeyBtn').textContent = '👁️';
             }
         }
         function toggleApiKeyVisibility() {
@@ -464,11 +604,96 @@
             const isMasked = input.classList.toggle('masked-secret');
             btn.textContent = isMasked ? '👁️' : '🙈';
         }
+        function toggleDriveKeyVisibility() {
+            const input = document.getElementById('driveApiKeyInput');
+            const btn = document.getElementById('toggleDriveKeyBtn');
+            const isMasked = input.classList.toggle('masked-secret');
+            btn.textContent = isMasked ? '👁️' : '🙈';
+        }
+        function extractDriveFolderId(raw) {
+            const s = (raw || '').trim();
+            if (!s) return DEFAULT_DRIVE_FOLDER_ID;
+            const m = s.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+            return m ? m[1] : s;
+        }
         function saveSettings() {
-            const key = document.getElementById('apiKeyInput').value.trim(); const limit = parseInt(document.getElementById('historyLimitInput').value);
+            const key = document.getElementById('apiKeyInput').value.trim();
+            const limit = parseInt(document.getElementById('historyLimitInput').value);
+            const rawFolder = document.getElementById('driveFolderInput').value.trim();
+            const dKey = document.getElementById('driveApiKeyInput').value.trim();
             if (key) { localStorage.setItem('gym_gemini_key', key); geminiApiKey = key; }
             if (limit && limit > 0) { localStorage.setItem('gym_history_limit', limit); historyLimit = limit; }
+            driveFolderId = extractDriveFolderId(rawFolder);
+            localStorage.setItem('gym_drive_folder_id', driveFolderId);
+            driveApiKey = dKey;
+            localStorage.setItem('gym_drive_api_key', driveApiKey);
             toggleSettings(false); updateLogList(); alert('設定儲存成功！');
+        }
+
+        function exportFullJSON() {
+            const backup = {
+                exportedAt: new Date().toISOString(),
+                version: '3.6',
+                gym_records: myRecords,
+                gym_unique_names: exerciseUniqueNames,
+                gym_custom_mapping: customMapping,
+                gym_knowledge_base: myKnowledgeBase,
+                gym_media_library: mediaLibrary,
+                gym_drive_folder_id: driveFolderId
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `重訓完整備份_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+        }
+
+        function importFullJSON(event) {
+            const file = event.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.gym_records)) {
+                        let added = 0;
+                        data.gym_records.forEach(r => {
+                            if (r && r.date && r.item && !myRecords.find(x => x.date === r.date && x.item === r.item && x.value === r.value)) {
+                                myRecords.push({ date: r.date, item: r.item, value: r.value });
+                                added++;
+                            }
+                        });
+                        myRecords.sort((a, b) => new Date(b.date) - new Date(a.date));
+                        localStorage.setItem('gym_records', JSON.stringify(myRecords));
+                        if (Array.isArray(data.gym_unique_names)) {
+                            data.gym_unique_names.forEach(n => { if (n && !exerciseUniqueNames.includes(n)) exerciseUniqueNames.push(n); });
+                            localStorage.setItem('gym_unique_names', JSON.stringify(exerciseUniqueNames));
+                        }
+                        if (data.gym_custom_mapping && typeof data.gym_custom_mapping === 'object') {
+                            customMapping = Object.assign({}, customMapping, data.gym_custom_mapping);
+                            localStorage.setItem('gym_custom_mapping', JSON.stringify(customMapping));
+                        }
+                        if (data.gym_knowledge_base && typeof data.gym_knowledge_base === 'object') {
+                            myKnowledgeBase = Object.assign({}, myKnowledgeBase, data.gym_knowledge_base);
+                            localStorage.setItem('gym_knowledge_base', JSON.stringify(myKnowledgeBase));
+                        }
+                        if (data.gym_media_library && typeof data.gym_media_library === 'object') {
+                            mediaLibrary = Object.assign({}, mediaLibrary, data.gym_media_library);
+                            saveMediaLibrary();
+                        }
+                        updateLogList();
+                        updatePendingMediaBadge();
+                        alert(`完整備份還原完成！（合併新增 ${added} 筆訓練紀錄，並同步器材與影片對應清單）`);
+                        toggleSettings(false);
+                    } else {
+                        alert('JSON 格式不符合重訓完整備份格式。');
+                    }
+                } catch (err) {
+                    alert('讀取 JSON 失敗：' + err.message);
+                } finally {
+                    document.getElementById('importJsonFile').value = '';
+                }
+            };
+            reader.readAsText(file);
         }
 
         const inputItem = document.getElementById('itemName'); const box = document.getElementById('suggestionBox');
@@ -479,7 +704,18 @@
                 const matches = exerciseUniqueNames.filter(name => name.toLowerCase().includes(val));
                 if (matches.length > 0) {
                     matches.forEach(match => {
-                        const div = document.createElement('div'); div.textContent = match;
+                        const div = document.createElement('div');
+                        div.className = 'suggestion-row';
+                        const nameSpan = document.createElement('span');
+                        nameSpan.textContent = match;
+                        div.appendChild(nameSpan);
+                        const mediaCount = getMediaForItem(match).length;
+                        if (mediaCount > 0) {
+                            const badge = document.createElement('span');
+                            badge.className = 'suggestion-badge';
+                            badge.textContent = `🎬 ${mediaCount}`;
+                            div.appendChild(badge);
+                        }
                         div.addEventListener('click', function() { inputItem.value = match; box.style.display = 'none'; processItemSelection(match); });
                         box.appendChild(div);
                     }); box.style.display = 'block';
@@ -489,8 +725,19 @@
         }
 
         function setupBlurEvent() { inputItem.addEventListener('blur', function() { setTimeout(() => { if (box.style.display !== 'block' && inputItem.value.trim() !== '') processItemSelection(inputItem.value.trim()); }, 150); }); }
-        function processItemSelection(itemName) { checkLastRecord(itemName); fetchAIKnowledge(itemName); }
-        function hideTips() { document.getElementById('historyTip').style.display = 'none'; document.getElementById('aiTipBox').style.display = 'none'; document.getElementById('aiTipContent').style.display = 'none'; document.getElementById('aiToggleIcon').textContent = '展開 🔽'; lastValueFound = ""; }
+        function processItemSelection(itemName) { checkLastRecord(itemName); fetchAIKnowledge(itemName); renderMediaForItem(itemName); }
+        function hideTips() {
+            document.getElementById('historyTip').style.display = 'none';
+            document.getElementById('aiTipBox').style.display = 'none';
+            document.getElementById('aiTipContent').style.display = 'none';
+            document.getElementById('aiToggleIcon').textContent = '展開 🔽';
+            document.getElementById('mediaTipBox').style.display = 'none';
+            document.getElementById('mediaTipContent').style.display = 'none';
+            document.getElementById('mediaTipContent').innerHTML = '';
+            document.getElementById('mediaToggleIcon').textContent = '展開 🔽';
+            currentMediaItem = '';
+            lastValueFound = "";
+        }
 
         let lastValueFound = "";
         function checkLastRecord(itemName) {
@@ -658,6 +905,644 @@
             if(trendChartInst) trendChartInst.destroy();
             const ctx = document.getElementById('itemTrendChart').getContext('2d');
             trendChartInst = new Chart(ctx, { type: 'line', data: { labels: dates, datasets: [ { label: '最大重量 (PR)', data: prData, borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', yAxisID: 'y', tension: 0.3, fill: true }, { label: '總容量 (kg)', data: volData, borderColor: '#3b82f6', borderDash: [5, 5], yAxisID: 'y1', tension: 0.3 } ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: { y: { type: 'linear', display: true, position: 'left', title: {display: true, text: '重量(kg)'} }, y1: { type: 'linear', display: true, position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: '容量(kg)'} } } } });
+        }
+
+        // ==================== 🎬 動作影片庫、頁內播放與 Google Drive 同步引擎 ====================
+        function saveMediaLibrary() {
+            localStorage.setItem('gym_media_library', JSON.stringify(mediaLibrary));
+            updatePendingMediaBadge();
+        }
+
+        async function loadDefaultMediaManifest() {
+            try {
+                const res = await fetch('videos.json?v=36');
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.folderId && !localStorage.getItem('gym_drive_folder_id')) {
+                    driveFolderId = data.folderId;
+                    const folderInput = document.getElementById('driveFolderInput');
+                    if (folderInput) folderInput.value = driveFolderId;
+                }
+                if (data && Array.isArray(data.media)) {
+                    let changed = false;
+                    data.media.forEach(entry => {
+                        if (entry && entry.id && !mediaLibrary[entry.id]) {
+                            mediaLibrary[entry.id] = {
+                                id: entry.id,
+                                name: entry.name || '',
+                                mimeType: entry.mimeType || 'video/mp4',
+                                muscle: entry.muscle || '',
+                                items: Array.isArray(entry.items) ? [...entry.items] : [],
+                                title: entry.title || entry.name || '未命名影片',
+                                note: entry.note || '',
+                                ignored: !!entry.ignored
+                            };
+                            changed = true;
+                        }
+                    });
+                    if (changed) saveMediaLibrary();
+                }
+            } catch (err) {
+                console.warn('無法載入預設影片清單 videos.json:', err);
+            } finally {
+                updatePendingMediaBadge();
+                if (inputItem.value.trim()) renderMediaForItem(inputItem.value.trim());
+            }
+        }
+
+        function getMediaList() {
+            return Object.values(mediaLibrary);
+        }
+
+        function getMediaForItem(itemName) {
+            const target = (itemName || '').trim().toLowerCase();
+            if (!target) return [];
+            return getMediaList().filter(m => !m.ignored && Array.isArray(m.items) && m.items.some(it => (it || '').trim().toLowerCase() === target));
+        }
+
+        function getAllSelectableEquipmentNames() {
+            const set = new Set();
+            exerciseUniqueNames.forEach(n => { if (n && n.trim()) set.add(n.trim()); });
+            myRecords.forEach(r => { if (r && r.item && r.item.trim()) set.add(r.item.trim()); });
+            getMediaList().forEach(m => {
+                if (Array.isArray(m.items)) m.items.forEach(n => { if (n && n.trim()) set.add(n.trim()); });
+            });
+            return [...set].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+        }
+
+        function renameEquipmentInMediaLibrary(oldName, newName) {
+            let changed = false;
+            getMediaList().forEach(m => {
+                if (Array.isArray(m.items) && m.items.includes(oldName)) {
+                    m.items = [...new Set(m.items.map(it => it === oldName ? newName : it))];
+                    changed = true;
+                }
+            });
+            if (changed) saveMediaLibrary();
+        }
+
+        function updatePendingMediaBadge() {
+            const unmappedCount = getMediaList().filter(m => !m.ignored && (!m.items || m.items.length === 0)).length;
+            const badge = document.getElementById('mediaPendingBadge');
+            if (!badge) return;
+            if (unmappedCount > 0) {
+                badge.textContent = unmappedCount > 99 ? '99+' : String(unmappedCount);
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function renderMediaForItem(itemName) {
+            const boxEl = document.getElementById('mediaTipBox');
+            const headerEl = document.getElementById('mediaTipHeader');
+            const summaryEl = document.getElementById('mediaTipSummary');
+            const contentEl = document.getElementById('mediaTipContent');
+            const emptyBarEl = document.getElementById('mediaEmptyBar');
+            const toggleIconEl = document.getElementById('mediaToggleIcon');
+
+            const trimmed = (itemName || '').trim();
+            if (!trimmed) { boxEl.style.display = 'none'; currentMediaItem = ''; return; }
+
+            const isSameItem = currentMediaItem.toLowerCase() === trimmed.toLowerCase();
+            const wasExpanded = isSameItem && contentEl.style.display === 'block';
+            currentMediaItem = trimmed;
+
+            const matches = getMediaForItem(trimmed);
+            boxEl.style.display = 'block';
+
+            if (matches.length === 0) {
+                headerEl.style.display = 'none';
+                contentEl.style.display = 'none';
+                contentEl.innerHTML = '';
+                emptyBarEl.style.display = 'flex';
+                return;
+            }
+
+            emptyBarEl.style.display = 'none';
+            headerEl.style.display = 'flex';
+            summaryEl.textContent = `🎬 我的動作示範 (${matches.length} 筆)`;
+
+            if (wasExpanded) {
+                renderInlineMediaCards(matches, contentEl);
+                contentEl.style.display = 'block';
+                toggleIconEl.textContent = '收起 🔼';
+            } else {
+                contentEl.style.display = 'none';
+                contentEl.innerHTML = '';
+                toggleIconEl.textContent = '展開 🔽';
+            }
+        }
+
+        function toggleMediaTipDetails() {
+            const contentEl = document.getElementById('mediaTipContent');
+            const toggleIconEl = document.getElementById('mediaToggleIcon');
+            if (!currentMediaItem) return;
+            if (contentEl.style.display === 'none') {
+                const matches = getMediaForItem(currentMediaItem);
+                renderInlineMediaCards(matches, contentEl);
+                contentEl.style.display = 'block';
+                toggleIconEl.textContent = '收起 🔼';
+            } else {
+                contentEl.style.display = 'none';
+                contentEl.innerHTML = '';
+                toggleIconEl.textContent = '展開 🔽';
+            }
+        }
+
+        function renderInlineMediaCards(list, container) {
+            container.innerHTML = '';
+            const autoMountVideo = list.length === 1;
+            list.forEach(m => {
+                container.appendChild(buildMediaCard(m, { autoMountVideo, context: 'record' }));
+            });
+        }
+
+        function buildMediaCard(m, opts) {
+            const options = opts || {};
+            const card = document.createElement('div');
+            card.className = 'media-card';
+
+            const isImage = (m.mimeType || '').toLowerCase().startsWith('image/');
+
+            // 標題列
+            const titleRow = document.createElement('div');
+            titleRow.className = 'media-card-title';
+            const titleText = document.createElement('span');
+            const musclePrefix = m.muscle ? `[${m.muscle}] ` : '';
+            titleText.textContent = `${isImage ? '🖼️' : '🎬'} ${musclePrefix}${m.title || m.name}`;
+            titleRow.appendChild(titleText);
+
+            const editToggleBtn = document.createElement('button');
+            editToggleBtn.type = 'button';
+            editToggleBtn.className = 'btn-sm btn-sm-muted';
+            editToggleBtn.textContent = '✏️';
+            editToggleBtn.title = '編輯標題、部位與備註';
+            titleRow.appendChild(editToggleBtn);
+            card.appendChild(titleRow);
+
+            // 檔名資訊
+            const meta = document.createElement('div');
+            meta.className = 'media-card-meta';
+            meta.textContent = `Drive 檔名：${m.name || m.id}`;
+            card.appendChild(meta);
+
+            // 動作備註
+            if (m.note) {
+                const noteDiv = document.createElement('div');
+                noteDiv.className = 'media-card-note';
+                noteDiv.textContent = `📝 ${m.note}`;
+                card.appendChild(noteDiv);
+            }
+
+            // 頁內直接播放／顯示區
+            const playerBox = document.createElement('div');
+            playerBox.className = 'media-player-box';
+            if (isImage) {
+                const img = document.createElement('img');
+                img.className = 'media-img';
+                img.loading = 'lazy';
+                img.alt = m.title || m.name;
+                img.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(m.id)}&sz=w1200`;
+                playerBox.appendChild(img);
+            } else {
+                const mountIframe = () => {
+                    playerBox.innerHTML = '';
+                    const iframe = document.createElement('iframe');
+                    iframe.className = 'media-iframe';
+                    iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(m.id)}/preview`;
+                    iframe.allow = 'autoplay; fullscreen';
+                    iframe.allowFullscreen = true;
+                    playerBox.appendChild(iframe);
+                };
+                if (options.autoMountVideo) {
+                    mountIframe();
+                } else {
+                    const playBtn = document.createElement('button');
+                    playBtn.type = 'button';
+                    playBtn.className = 'btn-play-inline';
+                    playBtn.textContent = '▶️ 頁內直接播放影片';
+                    playBtn.onclick = mountIframe;
+                    playerBox.appendChild(playBtn);
+                }
+            }
+            card.appendChild(playerBox);
+
+            // 若是從某器材點「從影片庫對應」開啟，顯示一鍵綁定按鈕
+            if (options.context === 'modal' && quickBindTargetItem && !m.ignored) {
+                const alreadyBound = (m.items || []).some(it => it.toLowerCase() === quickBindTargetItem.toLowerCase());
+                const quickBtn = document.createElement('button');
+                quickBtn.type = 'button';
+                quickBtn.className = 'btn-sm ' + (alreadyBound ? 'btn-sm-muted' : 'btn-sm-success');
+                quickBtn.style.width = '100%';
+                quickBtn.style.marginBottom = '8px';
+                quickBtn.textContent = alreadyBound ? `✅ 已綁定到「${quickBindTargetItem}」` : `➕ 一鍵綁定到「${quickBindTargetItem}」`;
+                quickBtn.disabled = alreadyBound;
+                quickBtn.onclick = function() {
+                    bindMediaToEquipment(m.id, quickBindTargetItem);
+                };
+                card.appendChild(quickBtn);
+            }
+
+            // 已對應器材標籤（chips）
+            if (!m.ignored) {
+                const chipLabel = document.createElement('div');
+                chipLabel.style.fontSize = '12px';
+                chipLabel.style.fontWeight = 'bold';
+                chipLabel.style.color = '#475569';
+                chipLabel.style.marginBottom = '4px';
+                chipLabel.textContent = '對應器材名稱：';
+                card.appendChild(chipLabel);
+
+                const chipsWrap = document.createElement('div');
+                chipsWrap.className = 'media-chips';
+                const boundItems = Array.isArray(m.items) ? m.items : [];
+                if (boundItems.length === 0) {
+                    const emptySpan = document.createElement('span');
+                    emptySpan.style.fontSize = '12px';
+                    emptySpan.style.color = '#d97706';
+                    emptySpan.textContent = '尚未指定器材，請從下方選擇';
+                    chipsWrap.appendChild(emptySpan);
+                } else {
+                    boundItems.forEach(eqName => {
+                        const chip = document.createElement('span');
+                        chip.className = 'media-chip';
+                        const txt = document.createElement('span');
+                        txt.textContent = eqName;
+                        chip.appendChild(txt);
+                        const rmBtn = document.createElement('button');
+                        rmBtn.type = 'button';
+                        rmBtn.textContent = '×';
+                        rmBtn.title = `移除與「${eqName}」的對應`;
+                        rmBtn.onclick = function() {
+                            unbindMediaFromEquipment(m.id, eqName);
+                        };
+                        chip.appendChild(rmBtn);
+                        chipsWrap.appendChild(chip);
+                    });
+                }
+                card.appendChild(chipsWrap);
+
+                // 器材選擇下拉選單（可自由選擇對應資料庫裡哪一個器材名稱）
+                const bindRow = document.createElement('div');
+                bindRow.className = 'media-bind-row';
+                const sel = document.createElement('select');
+                const defOpt = document.createElement('option');
+                defOpt.value = '';
+                defOpt.textContent = '-- 選擇對應器材名稱 --';
+                sel.appendChild(defOpt);
+
+                getAllSelectableEquipmentNames().forEach(eq => {
+                    const opt = document.createElement('option');
+                    opt.value = eq;
+                    opt.textContent = eq;
+                    sel.appendChild(opt);
+                });
+                const newOpt = document.createElement('option');
+                newOpt.value = '__NEW_EQ__';
+                newOpt.textContent = '➕ 手動輸入新器材名稱...';
+                sel.appendChild(newOpt);
+
+                const addBtn = document.createElement('button');
+                addBtn.type = 'button';
+                addBtn.className = 'btn-sm btn-sm-primary';
+                addBtn.textContent = '+ 綁定';
+                addBtn.onclick = function() {
+                    let chosen = sel.value;
+                    if (!chosen) { alert('請先選擇要對應的器材名稱'); return; }
+                    if (chosen === '__NEW_EQ__') {
+                        const typed = prompt('請輸入新的器材名稱（會同步加入器材清單）：');
+                        if (!typed || !typed.trim()) return;
+                        chosen = typed.trim();
+                        if (!exerciseUniqueNames.includes(chosen)) {
+                            exerciseUniqueNames.push(chosen);
+                            localStorage.setItem('gym_unique_names', JSON.stringify(exerciseUniqueNames));
+                        }
+                    }
+                    bindMediaToEquipment(m.id, chosen);
+                };
+
+                bindRow.appendChild(sel);
+                bindRow.appendChild(addBtn);
+                card.appendChild(bindRow);
+            }
+
+            // 編輯與忽略面板（預設收合）
+            const editBox = document.createElement('div');
+            editBox.style.display = 'none';
+            editBox.style.marginTop = '10px';
+            editBox.style.paddingTop = '10px';
+            editBox.style.borderTop = '1px dashed #cbd5e1';
+
+            const titleInput = document.createElement('input');
+            titleInput.type = 'text';
+            titleInput.value = m.title || '';
+            titleInput.placeholder = '動作標題...';
+            titleInput.autocomplete = 'off';
+            titleInput.style.marginBottom = '6px';
+            titleInput.style.padding = '8px';
+            titleInput.style.fontSize = '13px';
+
+            const muscleSel = document.createElement('select');
+            muscleSel.style.marginBottom = '6px';
+            muscleSel.style.padding = '8px';
+            muscleSel.style.fontSize = '13px';
+            const emptyM = document.createElement('option');
+            emptyM.value = ''; emptyM.textContent = '-- 部位分類（選填） --';
+            muscleSel.appendChild(emptyM);
+            muscleCategories.forEach(cat => {
+                const o = document.createElement('option');
+                o.value = cat; o.textContent = cat;
+                if (cat === m.muscle) o.selected = true;
+                muscleSel.appendChild(o);
+            });
+
+            const noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.value = m.note || '';
+            noteInput.placeholder = '教練提醒或動作重點備註...';
+            noteInput.autocomplete = 'off';
+            noteInput.style.marginBottom = '8px';
+            noteInput.style.padding = '8px';
+            noteInput.style.fontSize = '13px';
+
+            const editActions = document.createElement('div');
+            editActions.style.display = 'flex';
+            editActions.style.gap = '6px';
+
+            const saveMetaBtn = document.createElement('button');
+            saveMetaBtn.type = 'button';
+            saveMetaBtn.className = 'btn-sm btn-sm-success';
+            saveMetaBtn.style.flex = '1';
+            saveMetaBtn.textContent = '💾 儲存說明';
+            saveMetaBtn.onclick = function() {
+                mediaLibrary[m.id].title = titleInput.value.trim() || m.name;
+                mediaLibrary[m.id].muscle = muscleSel.value;
+                mediaLibrary[m.id].note = noteInput.value.trim();
+                saveMediaLibrary();
+                refreshAllMediaViews();
+            };
+
+            const ignoreBtn = document.createElement('button');
+            ignoreBtn.type = 'button';
+            ignoreBtn.className = 'btn-sm ' + (m.ignored ? 'btn-sm-primary' : 'btn-sm-danger');
+            ignoreBtn.textContent = m.ignored ? '↩️ 復原' : '🚫 忽略此檔';
+            ignoreBtn.onclick = function() {
+                mediaLibrary[m.id].ignored = !m.ignored;
+                saveMediaLibrary();
+                refreshAllMediaViews();
+            };
+
+            editActions.appendChild(saveMetaBtn);
+            editActions.appendChild(ignoreBtn);
+            editBox.appendChild(titleInput);
+            editBox.appendChild(muscleSel);
+            editBox.appendChild(noteInput);
+            editBox.appendChild(editActions);
+            card.appendChild(editBox);
+
+            editToggleBtn.onclick = function() {
+                editBox.style.display = editBox.style.display === 'none' ? 'block' : 'none';
+            };
+
+            // 若在「已忽略」頁籤，直接給一顆顯眼的復原鈕
+            if (m.ignored) {
+                const restoreBtn = document.createElement('button');
+                restoreBtn.type = 'button';
+                restoreBtn.className = 'btn-sm btn-sm-primary';
+                restoreBtn.style.width = '100%';
+                restoreBtn.textContent = '↩️ 復原為有效影片／影像';
+                restoreBtn.onclick = function() {
+                    mediaLibrary[m.id].ignored = false;
+                    saveMediaLibrary();
+                    refreshAllMediaViews();
+                };
+                card.appendChild(restoreBtn);
+            }
+
+            return card;
+        }
+
+        function bindMediaToEquipment(mediaId, eqName) {
+            const entry = mediaLibrary[mediaId];
+            if (!entry || !eqName) return;
+            if (!Array.isArray(entry.items)) entry.items = [];
+            if (!entry.items.some(it => it.toLowerCase() === eqName.toLowerCase())) {
+                entry.items.push(eqName);
+            }
+            if (!entry.muscle) {
+                const guessed = guessMuscle(eqName);
+                if (guessed) entry.muscle = guessed;
+            }
+            entry.ignored = false;
+            saveMediaLibrary();
+            refreshAllMediaViews();
+        }
+
+        function unbindMediaFromEquipment(mediaId, eqName) {
+            const entry = mediaLibrary[mediaId];
+            if (!entry || !Array.isArray(entry.items)) return;
+            entry.items = entry.items.filter(it => it !== eqName);
+            saveMediaLibrary();
+            refreshAllMediaViews();
+        }
+
+        function refreshAllMediaViews() {
+            if (currentMediaItem) renderMediaForItem(currentMediaItem);
+            if (document.getElementById('mediaModal').style.display === 'flex') {
+                renderMediaModalList();
+            }
+        }
+
+        function openMediaModal(targetItemName) {
+            quickBindTargetItem = (targetItemName || '').trim();
+            const banner = document.getElementById('quickBindBanner');
+            if (quickBindTargetItem) {
+                document.getElementById('quickBindText').textContent = `正在為「${quickBindTargetItem}」挑選示範影片／影像`;
+                banner.style.display = 'flex';
+            } else {
+                banner.style.display = 'none';
+            }
+
+            const unmappedCount = getMediaList().filter(m => !m.ignored && (!m.items || m.items.length === 0)).length;
+            activeMediaTab = (quickBindTargetItem || unmappedCount === 0) ? 'mapped' : 'unmapped';
+            if (unmappedCount > 0 && !quickBindTargetItem) activeMediaTab = 'unmapped';
+
+            document.getElementById('mediaModal').style.display = 'flex';
+            switchMediaTab(activeMediaTab);
+        }
+
+        function openMediaModalForCurrentItem() {
+            openMediaModal(currentMediaItem || inputItem.value.trim());
+        }
+
+        function clearQuickBindTarget() {
+            quickBindTargetItem = '';
+            document.getElementById('quickBindBanner').style.display = 'none';
+            renderMediaModalList();
+        }
+
+        function closeMediaModal() {
+            document.getElementById('mediaModal').style.display = 'none';
+            document.getElementById('mediaModalList').innerHTML = '';
+            quickBindTargetItem = '';
+        }
+
+        function switchMediaTab(tab) {
+            activeMediaTab = tab;
+            document.getElementById('tabMediaUnmapped').className = 'media-tab' + (tab === 'unmapped' ? ' active' : '');
+            document.getElementById('tabMediaMapped').className = 'media-tab' + (tab === 'mapped' ? ' active' : '');
+            document.getElementById('tabMediaIgnored').className = 'media-tab' + (tab === 'ignored' ? ' active' : '');
+            document.getElementById('mediaFilterBar').style.display = (tab === 'mapped') ? 'flex' : 'none';
+            renderMediaModalList();
+        }
+
+        function renderMediaModalList() {
+            const all = getMediaList();
+            const unmapped = all.filter(m => !m.ignored && (!m.items || m.items.length === 0));
+            const mapped = all.filter(m => !m.ignored && Array.isArray(m.items) && m.items.length > 0);
+            const ignored = all.filter(m => m.ignored);
+
+            document.getElementById('tabMediaUnmapped').textContent = `🆕 待對應 (${unmapped.length})`;
+            document.getElementById('tabMediaMapped').textContent = `📚 已對應 (${mapped.length})`;
+            document.getElementById('tabMediaIgnored').textContent = `🚫 已忽略 (${ignored.length})`;
+
+            let list = [];
+            if (activeMediaTab === 'unmapped') {
+                list = unmapped;
+            } else if (activeMediaTab === 'ignored') {
+                list = ignored;
+            } else {
+                const muscleVal = document.getElementById('mediaMuscleFilter').value;
+                const searchVal = document.getElementById('mediaSearchFilter').value.trim().toLowerCase();
+                list = mapped.filter(m => {
+                    if (muscleVal && m.muscle !== muscleVal) return false;
+                    if (searchVal) {
+                        const hay = `${m.title || ''} ${m.name || ''} ${m.note || ''} ${(m.items || []).join(' ')}`.toLowerCase();
+                        if (!hay.includes(searchVal)) return false;
+                    }
+                    return true;
+                });
+            }
+
+            const container = document.getElementById('mediaModalList');
+            container.innerHTML = '';
+            if (list.length === 0) {
+                const p = document.createElement('p');
+                p.style.textAlign = 'center';
+                p.style.color = '#64748b';
+                p.style.fontSize = '13px';
+                p.style.padding = '20px 8px';
+                p.textContent = activeMediaTab === 'unmapped'
+                    ? '目前沒有待對應的新影片或照片。上傳新檔到 Google Drive 後，按上方「檢查新增」就會出現在這裡！'
+                    : '此分類目前沒有項目。';
+                container.appendChild(p);
+                return;
+            }
+
+            list.forEach(m => {
+                container.appendChild(buildMediaCard(m, { autoMountVideo: false, context: 'modal' }));
+            });
+        }
+
+        function setDriveSyncStatus(type, htmlMsg) {
+            const boxEl = document.getElementById('driveSyncStatus');
+            boxEl.className = 'sync-status ' + type;
+            boxEl.innerHTML = htmlMsg;
+        }
+
+        async function syncFromGoogleDrive() {
+            const btn = document.getElementById('btnSyncDrive');
+            const apiKey = (driveApiKey || geminiApiKey || '').trim();
+            const folderId = extractDriveFolderId(driveFolderId);
+
+            if (!apiKey) {
+                setDriveSyncStatus('error', '⚠️ 尚未設定 API Key。請先點右上角 <b>⚙️ 系統設定</b> 填入 Gemini API Key（或 Google Drive API Key），再按檢查同步。');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ 正在連線 Google Drive 比對清單...';
+            setDriveSyncStatus('info', '正在讀取 Google Drive 資料夾中的影片與照片...');
+
+            try {
+                let allDriveFiles = [];
+                let pageToken = '';
+                const q = `'${folderId}' in parents and trashed = false and (mimeType contains 'video/' or mimeType contains 'image/')`;
+                const fields = 'nextPageToken,files(id,name,mimeType,modifiedTime)';
+
+                do {
+                    const params = new URLSearchParams({
+                        q,
+                        fields,
+                        pageSize: '200',
+                        orderBy: 'modifiedTime desc',
+                        key: apiKey
+                    });
+                    if (pageToken) params.set('pageToken', pageToken);
+
+                    const resp = await fetch(`https://www.googleapis.com/drive/v3/files?${params.toString()}`);
+                    const data = await resp.json();
+
+                    if (!resp.ok) {
+                        const errMsg = data?.error?.message || `HTTP ${resp.status}`;
+                        const errReason = data?.error?.errors?.[0]?.reason || '';
+                        if (resp.status === 403 && (errMsg.includes('Drive API') || errReason === 'accessNotConfigured' || errMsg.includes('has not been used'))) {
+                            throw new Error('DRIVE_API_DISABLED::' + errMsg);
+                        }
+                        throw new Error(errMsg);
+                    }
+
+                    if (Array.isArray(data.files)) {
+                        allDriveFiles = allDriveFiles.concat(data.files);
+                    }
+                    pageToken = data.nextPageToken || '';
+                } while (pageToken);
+
+                let newCount = 0;
+                allDriveFiles.forEach(f => {
+                    if (!mediaLibrary[f.id]) {
+                        mediaLibrary[f.id] = {
+                            id: f.id,
+                            name: f.name,
+                            mimeType: f.mimeType || 'video/mp4',
+                            muscle: '',
+                            items: [],
+                            title: f.name.replace(/\.[^/.]+$/, ''),
+                            note: '',
+                            ignored: false,
+                            modifiedTime: f.modifiedTime || ''
+                        };
+                        newCount++;
+                    } else {
+                        // 同步更新 Drive 上的檔名與 MIME 類型，但完整保留使用者的器材對應與備註
+                        mediaLibrary[f.id].name = f.name;
+                        if (f.mimeType) mediaLibrary[f.id].mimeType = f.mimeType;
+                    }
+                });
+
+                saveMediaLibrary();
+                if (newCount > 0) {
+                    setDriveSyncStatus('success', `✅ 比對完成！Google Drive 共 <b>${allDriveFiles.length}</b> 筆影像／影片，發現 <b>${newCount} 筆新增項目</b>已加入「🆕 待對應」清單，請點開預覽並選擇對應器材名稱！`);
+                    switchMediaTab('unmapped');
+                } else {
+                    setDriveSyncStatus('success', `✅ 比對完成！Google Drive 共 <b>${allDriveFiles.length}</b> 筆影像／影片，目前皆已收錄在清單中，無新增項目。`);
+                    renderMediaModalList();
+                }
+            } catch (err) {
+                const msg = err.message || String(err);
+                if (msg.startsWith('DRIVE_API_DISABLED::')) {
+                    setDriveSyncStatus('error',
+                        '⚠️ 你的 API Key 所屬 Google Cloud 專案尚未開啟 <b>Google Drive API</b>。<br>' +
+                        '請點此前往 <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener" style="color:#b91c1c;font-weight:bold;">啟用 Google Drive API（免費、約 10 秒）</a>，啟用後再回來按一次即可！'
+                    );
+                } else {
+                    setDriveSyncStatus('error', `❌ 讀取 Google Drive 失敗：${msg}<br><span style="font-size:12px;">（請確認資料夾維持「知道連結的任何人均可檢視」，以及 API Key 已啟用 Google Drive API）</span>`);
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🔄 檢查 Google Drive 新增影像與影片';
+            }
         }
     </script>
 </body>
