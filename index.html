@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的重訓助手 v3.4</title>
+    <title>我的重訓助手 v3.5</title>
     
     <link rel="manifest" href="manifest.json?v=14">
     <link rel="icon" type="image/png" href="icon.png?v=14" sizes="512x512">
@@ -84,12 +84,18 @@
         .eq-row select { flex: 2; padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
         .btn-add-eq { background: #10b981; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; margin-bottom: 12px; font-weight: bold; width: 100%;}
         .btn-del-eq { background: #ef4444; color: white; border: none; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold;}
+
+        /* 避免使用 type="password" 觸發瀏覽器密碼管理員誤判登入表單 */
+        .secret-input-wrap { display: flex; gap: 6px; align-items: center; }
+        .secret-input-wrap input { flex: 1; }
+        .masked-secret { -webkit-text-security: disc; }
+        .btn-toggle-secret { background: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 16px; cursor: pointer; line-height: 1; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.4</span></h2>
+        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.5</span></h2>
         <div>
             <button class="btn-settings" onclick="openEquipmentModal()" title="管理器材">🛠️</button>
             <button class="btn-settings" onclick="toggleSettings(true)" title="系統設定">⚙️</button>
@@ -105,7 +111,7 @@
             </div>
             <div class="form-group">
                 <label>項目名稱</label>
-                <input type="text" id="itemName" placeholder="輸入前幾個字自動推薦..." autocomplete="off">
+                <input type="text" id="itemName" name="workout_item_name" placeholder="輸入前幾個字自動推薦..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
                 <div class="suggestions" id="suggestionBox"></div>
             </div>
             <div class="ai-tip" id="aiTipBox">
@@ -121,7 +127,7 @@
             </div>
             <div class="form-group">
                 <label>重量與組數（格式：重量*次數/次數/...）</label>
-                <input type="text" id="recordValue" placeholder="例如: 35*12/12/12/12">
+                <input type="text" id="recordValue" name="workout_sets_record" placeholder="例如: 35*12/12/12/12" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
             </div>
             <button class="btn-submit" onclick="saveRecord()">儲存紀錄</button>
         </div>
@@ -178,8 +184,14 @@
     <div class="modal-overlay" id="settingsModal">
         <div class="modal-content">
             <h3 style="margin-bottom: 16px;">⚙️ 系統設定</h3>
-            <div class="form-group"><label>首頁歷史顯示天數</label><input type="number" id="historyLimitInput" min="1" max="100"></div>
-            <div class="form-group"><label>Gemini API Key</label><input type="password" id="apiKeyInput" placeholder="存在本地端，安全無虞"></div>
+            <div class="form-group"><label>首頁歷史顯示天數</label><input type="number" id="historyLimitInput" min="1" max="100" autocomplete="off"></div>
+            <div class="form-group">
+                <label>Gemini API Key</label>
+                <div class="secret-input-wrap">
+                    <input type="text" id="apiKeyInput" class="masked-secret" name="gemini_api_token" placeholder="存在本地端，安全無虞" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
+                    <button type="button" class="btn-toggle-secret" id="toggleApiKeyBtn" onclick="toggleApiKeyVisibility()" title="顯示或隱藏金鑰">👁️</button>
+                </div>
+            </div>
             <hr style="margin: 20px 0 16px 0; border: 0; border-top: 1px dashed #cbd5e1;">
             <h4 style="margin: 0 0 12px 0; font-size: 14px; color: #334155;">💾 資料備份與還原</h4>
             <div style="display: flex; gap: 8px; margin-bottom: 20px;">
@@ -439,7 +451,19 @@
             reader.readAsText(file);
         }
 
-        function toggleSettings(show) { document.getElementById('settingsModal').style.display = show ? 'flex' : 'none'; }
+        function toggleSettings(show) {
+            document.getElementById('settingsModal').style.display = show ? 'flex' : 'none';
+            if (!show) {
+                document.getElementById('apiKeyInput').classList.add('masked-secret');
+                document.getElementById('toggleApiKeyBtn').textContent = '👁️';
+            }
+        }
+        function toggleApiKeyVisibility() {
+            const input = document.getElementById('apiKeyInput');
+            const btn = document.getElementById('toggleApiKeyBtn');
+            const isMasked = input.classList.toggle('masked-secret');
+            btn.textContent = isMasked ? '👁️' : '🙈';
+        }
         function saveSettings() {
             const key = document.getElementById('apiKeyInput').value.trim(); const limit = parseInt(document.getElementById('historyLimitInput').value);
             if (key) { localStorage.setItem('gym_gemini_key', key); geminiApiKey = key; }
