@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的重訓助手 v3.6</title>
+    <title>我的重訓助手 v3.7</title>
     
     <link rel="manifest" href="manifest.json?v=14">
     <link rel="icon" type="image/png" href="icon.png?v=14" sizes="512x512">
@@ -45,11 +45,16 @@
         .history-tip { background-color: #f0fdf4; border: 1px dashed #bbf7d0; padding: 12px; border-radius: 8px; margin-bottom: 16px; display: none; font-size: 14px; }
         .btn-use-past { background: #22c55e; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; margin-top: 6px; font-weight: bold; }
 
-        .ai-tip { background-color: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 8px; margin-bottom: 16px; display: none; font-size: 14px; color: #854d0e; }
-        .ai-header { padding: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: bold; }
-        .ai-summary { flex: 1; padding-right: 8px; }
-        .ai-toggle { font-size: 12px; background: rgba(0,0,0,0.05); padding: 4px 8px; border-radius: 12px; }
-        .ai-content { padding: 0 12px 12px 12px; border-top: 1px dashed #fde047; display: none; margin-top: 4px; padding-top: 12px; line-height: 1.6; white-space: pre-line; }
+        .ai-tip { background-color: var(--ai-bg); border: 1px solid var(--ai-border); border-radius: 8px; margin-bottom: 16px; display: none; font-size: 14px; color: #854d0e; overflow: hidden; }
+        .ai-header { padding: 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: bold; gap: 8px; }
+        .ai-summary { flex: 1; padding-right: 4px; overflow-wrap: anywhere; word-break: break-word; }
+        .ai-toggle { font-size: 12px; background: rgba(0,0,0,0.05); padding: 4px 8px; border-radius: 12px; white-space: nowrap; flex-shrink: 0; }
+        .ai-content { padding: 0 12px 12px 12px; border-top: 1px dashed #fde047; display: none; margin-top: 4px; padding-top: 12px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; word-break: break-word; }
+        .ai-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .ai-note-editor { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fde047; }
+        .ai-note-editor input, .ai-note-editor select, .ai-note-editor textarea { width: 100%; padding: 8px; border: 1px solid #eab308; border-radius: 6px; font-size: 13px; background: white; color: var(--text); margin-bottom: 6px; font-family: inherit; }
+        .checkbox-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #334155; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+        .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; }
 
         .btn-submit { width: 100%; background: var(--primary); color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 8px;}
         
@@ -140,7 +145,7 @@
 <body>
 
     <div class="header">
-        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.6</span></h2>
+        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.7</span></h2>
         <div class="header-actions">
             <span class="btn-settings-wrap">
                 <button class="btn-settings" onclick="openMediaModal()" title="動作影片庫與 Drive 同步">🎬</button>
@@ -246,11 +251,18 @@
             <h3 style="margin-bottom: 16px;">⚙️ 系統設定</h3>
             <div class="form-group"><label>首頁歷史顯示天數</label><input type="number" id="historyLimitInput" min="1" max="100" autocomplete="off"></div>
             <div class="form-group">
-                <label>Gemini API Key</label>
+                <label>Gemini API Key（選填，僅手動 AI 解析需要）</label>
                 <div class="secret-input-wrap">
                     <input type="text" id="apiKeyInput" class="masked-secret" name="gemini_api_token" placeholder="存在本地端，安全無虞" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true">
                     <button type="button" class="btn-toggle-secret" id="toggleApiKeyBtn" onclick="toggleApiKeyVisibility()" title="顯示或隱藏金鑰">👁️</button>
                 </div>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-row">
+                    <input type="checkbox" id="aiAutoFetchInput">
+                    <span>未知項目自動呼叫 Gemini AI 解析（預設關閉，改用內建離線知識庫，不消耗 API 額度）</span>
+                </label>
+                <div id="offlineKbStatus" style="font-size:12px; color:#64748b; margin-top:6px;"></div>
             </div>
             <hr style="margin: 18px 0 14px 0; border: 0; border-top: 1px dashed #cbd5e1;">
             <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #334155;">☁️ Google Drive 影片庫設定</h4>
@@ -362,8 +374,11 @@
 
         let exerciseUniqueNames = JSON.parse(localStorage.getItem('gym_unique_names')) || [...new Set(myRecords.map(h => h.item))];
         let myKnowledgeBase = JSON.parse(localStorage.getItem('gym_knowledge_base')) || {};
+        let offlineKnowledgeBase = JSON.parse(localStorage.getItem('gym_offline_kb_cache')) || {};
+        let aiAutoFetch = localStorage.getItem('gym_ai_auto_fetch') === 'true';
         let geminiApiKey = localStorage.getItem('gym_gemini_key') || '';
         let historyLimit = parseInt(localStorage.getItem('gym_history_limit')) || 7;
+        let currentKnowledgeItem = '';
         
         let customMapping = JSON.parse(localStorage.getItem('gym_custom_mapping')) || {};
         const muscleCategories = ['胸部', '背部', '肩部', '手部/其他', '核心', '臀髖', '腿部'];
@@ -387,10 +402,12 @@
         window.onload = function() {
             document.getElementById('trainingDate').value = new Date().toISOString().split('T')[0];
             document.getElementById('apiKeyInput').value = geminiApiKey;
+            document.getElementById('aiAutoFetchInput').checked = aiAutoFetch;
             document.getElementById('historyLimitInput').value = historyLimit;
             document.getElementById('driveFolderInput').value = driveFolderId;
             document.getElementById('driveApiKeyInput').value = driveApiKey;
             updateLogList(); setupAutocomplete(); setupBlurEvent();
+            loadOfflineKnowledgeBase();
             loadDefaultMediaManifest();
         };
 
@@ -588,9 +605,13 @@
             document.getElementById('settingsModal').style.display = show ? 'flex' : 'none';
             if (show) {
                 document.getElementById('apiKeyInput').value = geminiApiKey;
+                document.getElementById('aiAutoFetchInput').checked = aiAutoFetch;
                 document.getElementById('historyLimitInput').value = historyLimit;
                 document.getElementById('driveFolderInput').value = driveFolderId;
                 document.getElementById('driveApiKeyInput').value = driveApiKey;
+                const kbCount = Object.keys(offlineKnowledgeBase).length;
+                const customCount = Object.keys(myKnowledgeBase).length;
+                document.getElementById('offlineKbStatus').textContent = `📚 內建離線知識庫：${kbCount} 筆｜個人自訂／快取筆記：${customCount} 筆`;
             } else {
                 document.getElementById('apiKeyInput').classList.add('masked-secret');
                 document.getElementById('toggleApiKeyBtn').textContent = '👁️';
@@ -621,7 +642,11 @@
             const limit = parseInt(document.getElementById('historyLimitInput').value);
             const rawFolder = document.getElementById('driveFolderInput').value.trim();
             const dKey = document.getElementById('driveApiKeyInput').value.trim();
-            if (key) { localStorage.setItem('gym_gemini_key', key); geminiApiKey = key; }
+            const autoFetch = document.getElementById('aiAutoFetchInput').checked;
+            localStorage.setItem('gym_gemini_key', key);
+            geminiApiKey = key;
+            aiAutoFetch = autoFetch;
+            localStorage.setItem('gym_ai_auto_fetch', aiAutoFetch ? 'true' : 'false');
             if (limit && limit > 0) { localStorage.setItem('gym_history_limit', limit); historyLimit = limit; }
             driveFolderId = extractDriveFolderId(rawFolder);
             localStorage.setItem('gym_drive_folder_id', driveFolderId);
@@ -633,7 +658,7 @@
         function exportFullJSON() {
             const backup = {
                 exportedAt: new Date().toISOString(),
-                version: '3.6',
+                version: '3.7',
                 gym_records: myRecords,
                 gym_unique_names: exerciseUniqueNames,
                 gym_custom_mapping: customMapping,
@@ -736,6 +761,7 @@
             document.getElementById('mediaTipContent').innerHTML = '';
             document.getElementById('mediaToggleIcon').textContent = '展開 🔽';
             currentMediaItem = '';
+            currentKnowledgeItem = '';
             lastValueFound = "";
         }
 
@@ -751,27 +777,261 @@
             if (content.style.display === 'none' && content.innerHTML !== '') { content.style.display = 'block'; icon.textContent = '收起 🔼'; } else { content.style.display = 'none'; icon.textContent = '展開 🔽'; }
         }
 
-        async function fetchAIKnowledge(itemName) {
-            const aiBox = document.getElementById('aiTipBox'); const aiSummary = document.getElementById('aiShortSummary'); const aiContent = document.getElementById('aiTipContent');
-            aiContent.style.display = 'none'; document.getElementById('aiToggleIcon').textContent = '展開 🔽';
-            
-            const exactKey = Object.keys(myKnowledgeBase).find(k => k.toLowerCase() === itemName.toLowerCase());
-            if (exactKey) { const info = myKnowledgeBase[exactKey]; aiSummary.innerHTML = `💡 ${info.summary}`; aiContent.innerHTML = info.details; aiBox.style.display = 'block'; return; }
-            if (!geminiApiKey) { aiSummary.innerHTML = `💡 請先設定 API 金鑰解鎖 AI 教練`; aiBox.style.display = 'block'; return; }
-            
-            aiSummary.innerHTML = `⏳ AI 深度解析搜尋中...`; aiBox.style.display = 'block';
+        function normalizeExerciseKey(name) {
+            return (name || '').toLowerCase().replace(/[\s\-_()（）/]+/g, '');
+        }
+
+        async function loadOfflineKnowledgeBase() {
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
+                const res = await fetch('knowledge.json?v=37');
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.entries && typeof data.entries === 'object') {
+                    offlineKnowledgeBase = data.entries;
+                    localStorage.setItem('gym_offline_kb_cache', JSON.stringify(offlineKnowledgeBase));
+                }
+            } catch (err) {
+                console.warn('無法載入離線知識庫 knowledge.json（將沿用本地快取）:', err);
+            } finally {
+                if (inputItem.value.trim()) fetchAIKnowledge(inputItem.value.trim());
+            }
+        }
+
+        function findKnowledgeEntry(itemName) {
+            const target = (itemName || '').trim();
+            if (!target) return null;
+            const lower = target.toLowerCase();
+            const norm = normalizeExerciseKey(target);
+
+            // 1. 優先查找使用者個人自訂／既有快取（myKnowledgeBase）
+            const userExact = Object.keys(myKnowledgeBase).find(k => k.trim().toLowerCase() === lower);
+            if (userExact) return { source: 'user', key: userExact, info: myKnowledgeBase[userExact] };
+
+            // 2. 查找內建離線知識庫（精確比對 → 正規化比對）
+            const offExact = Object.keys(offlineKnowledgeBase).find(k => k.trim().toLowerCase() === lower);
+            if (offExact) return { source: 'offline', key: offExact, info: offlineKnowledgeBase[offExact] };
+
+            const offNorm = Object.keys(offlineKnowledgeBase).find(k => normalizeExerciseKey(k) === norm);
+            if (offNorm) return { source: 'offline', key: offNorm, info: offlineKnowledgeBase[offNorm] };
+
+            return null;
+        }
+
+        function renderKnowledgeFound(itemName, found) {
+            const aiBox = document.getElementById('aiTipBox');
+            const aiSummary = document.getElementById('aiShortSummary');
+            const aiContent = document.getElementById('aiTipContent');
+            const info = found.info || {};
+            const catTag = info.category ? `[${info.category}] ` : '';
+
+            aiSummary.textContent = `💡 ${catTag}${info.summary || '動作要領'}`;
+            aiContent.innerHTML = '';
+
+            const detailDiv = document.createElement('div');
+            detailDiv.textContent = info.details || '尚無詳細說明。';
+            aiContent.appendChild(detailDiv);
+
+            const actions = document.createElement('div');
+            actions.className = 'ai-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn-sm btn-sm-muted';
+            editBtn.textContent = '✏️ 編輯離線筆記';
+            editBtn.onclick = function() { openInlineKnowledgeEditor(itemName, info); };
+            actions.appendChild(editBtn);
+
+            if (geminiApiKey) {
+                const aiBtn = document.createElement('button');
+                aiBtn.type = 'button';
+                aiBtn.className = 'btn-sm btn-sm-primary';
+                aiBtn.textContent = '✨ 用 AI 重新解析';
+                aiBtn.onclick = function() { runManualGeminiFetch(itemName); };
+                actions.appendChild(aiBtn);
+            }
+
+            aiContent.appendChild(actions);
+            aiBox.style.display = 'block';
+        }
+
+        function renderKnowledgeMissing(itemName) {
+            const aiBox = document.getElementById('aiTipBox');
+            const aiSummary = document.getElementById('aiShortSummary');
+            const aiContent = document.getElementById('aiTipContent');
+
+            aiSummary.textContent = `💡 離線知識庫尚無「${itemName}」說明（已關閉自動呼叫 AI）`;
+            aiContent.innerHTML = '';
+
+            const hint = document.createElement('div');
+            hint.style.fontSize = '13px';
+            hint.textContent = '你可以直接填寫自己的離線筆記（免費永久保存於本機），或視需要手動觸發 Gemini AI 解析。';
+            aiContent.appendChild(hint);
+
+            const actions = document.createElement('div');
+            actions.className = 'ai-actions';
+
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'btn-sm btn-sm-success';
+            editBtn.textContent = '✏️ 自訂離線筆記';
+            editBtn.onclick = function() { openInlineKnowledgeEditor(itemName, { category: guessMuscle(itemName), summary: '', details: '' }); };
+            actions.appendChild(editBtn);
+
+            if (geminiApiKey) {
+                const aiBtn = document.createElement('button');
+                aiBtn.type = 'button';
+                aiBtn.className = 'btn-sm btn-sm-primary';
+                aiBtn.textContent = '✨ 手動 AI 解析';
+                aiBtn.onclick = function() { runManualGeminiFetch(itemName); };
+                actions.appendChild(aiBtn);
+            }
+
+            aiContent.appendChild(actions);
+            aiBox.style.display = 'block';
+        }
+
+        function openInlineKnowledgeEditor(itemName, existingInfo) {
+            const aiContent = document.getElementById('aiTipContent');
+            aiContent.style.display = 'block';
+            document.getElementById('aiToggleIcon').textContent = '收起 🔼';
+            const oldEditor = aiContent.querySelector('.ai-note-editor');
+            if (oldEditor) oldEditor.remove();
+
+            const editor = document.createElement('div');
+            editor.className = 'ai-note-editor';
+
+            const catSel = document.createElement('select');
+            muscleCategories.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c; opt.textContent = `部位：${c}`;
+                if (c === (existingInfo.category || guessMuscle(itemName))) opt.selected = true;
+                catSel.appendChild(opt);
+            });
+
+            const sumInput = document.createElement('input');
+            sumInput.type = 'text';
+            sumInput.placeholder = '一句話動作摘要...';
+            sumInput.value = existingInfo.summary || '';
+            sumInput.autocomplete = 'off';
+
+            const detArea = document.createElement('textarea');
+            detArea.rows = 4;
+            detArea.placeholder = '詳細動作要領、座椅刻度、安全提醒...';
+            detArea.value = existingInfo.details || '';
+
+            const btnRow = document.createElement('div');
+            btnRow.className = 'ai-actions';
+
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.className = 'btn-sm btn-sm-success';
+            saveBtn.textContent = '💾 儲存離線筆記';
+            saveBtn.onclick = function() {
+                const summary = sumInput.value.trim();
+                const details = detArea.value.trim();
+                if (!summary && !details) { alert('請至少填寫摘要或詳細說明喔！'); return; }
+                const savedObj = {
+                    category: catSel.value,
+                    summary: summary || itemName,
+                    details: details || summary
+                };
+                myKnowledgeBase[itemName] = savedObj;
+                localStorage.setItem('gym_knowledge_base', JSON.stringify(myKnowledgeBase));
+                renderKnowledgeFound(itemName, { source: 'user', key: itemName, info: savedObj });
+                aiContent.style.display = 'block';
+                document.getElementById('aiToggleIcon').textContent = '收起 🔼';
+            };
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn-sm btn-sm-muted';
+            cancelBtn.textContent = '取消';
+            cancelBtn.onclick = function() { editor.remove(); };
+
+            btnRow.appendChild(saveBtn);
+            btnRow.appendChild(cancelBtn);
+            editor.appendChild(catSel);
+            editor.appendChild(sumInput);
+            editor.appendChild(detArea);
+            editor.appendChild(btnRow);
+            aiContent.appendChild(editor);
+        }
+
+        async function fetchAIKnowledge(itemName) {
+            const trimmed = (itemName || '').trim();
+            const aiContent = document.getElementById('aiTipContent');
+            if (!trimmed) return;
+
+            const isSame = currentKnowledgeItem.toLowerCase() === trimmed.toLowerCase();
+            if (!isSame) {
+                aiContent.style.display = 'none';
+                document.getElementById('aiToggleIcon').textContent = '展開 🔽';
+            }
+            currentKnowledgeItem = trimmed;
+
+            const found = findKnowledgeEntry(trimmed);
+            if (found) {
+                renderKnowledgeFound(trimmed, found);
+                return;
+            }
+
+            // 預設不自動呼叫 Gemini API，避免額度耗盡跳錯或產生費用
+            if (!aiAutoFetch || !geminiApiKey) {
+                renderKnowledgeMissing(trimmed);
+                return;
+            }
+
+            await runManualGeminiFetch(trimmed);
+        }
+
+        async function runManualGeminiFetch(itemName) {
+            const aiBox = document.getElementById('aiTipBox');
+            const aiSummary = document.getElementById('aiShortSummary');
+            const aiContent = document.getElementById('aiTipContent');
+
+            if (!geminiApiKey) {
+                alert('請先在 ⚙️ 系統設定填入 Gemini API Key，或改用「自訂離線筆記」。');
+                return;
+            }
+
+            aiSummary.textContent = `⏳ AI 深度解析搜尋中...`;
+            aiBox.style.display = 'block';
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiApiKey)}`;
                 const promptText = `我正在健身，動作名稱是「${itemName}」。請以繁體中文分析此動作，嚴格以 JSON 回傳三個 Key：
-                "category" (從 胸部、背部、腿部、肩部、手部、核心、臀髖 這七個詞中選一個最符合的分類), "summary" (一句話摘要), "details" (解剖細節與安全變化說明)。只回傳 JSON。`;
+                "category" (從 胸部、背部、腿部、肩部、手部/其他、核心、臀髖 這七個詞中選一個最符合的分類), "summary" (一句話摘要), "details" (解剖細節與安全變化說明)。只回傳 JSON。`;
                 const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
-                if (!response.ok) { const errData = await response.json(); throw new Error(`Google API 拒絕連線: ${errData.error?.message || "未知錯誤"}`); }
+                if (!response.ok) { const errData = await response.json(); throw new Error(errData.error?.message || `HTTP ${response.status}`); }
                 let rawText = (await response.json()).candidates[0].content.parts[0].text;
                 let jsonStr = rawText.substring(rawText.indexOf('{'), rawText.lastIndexOf('}') + 1);
                 const aiResult = JSON.parse(jsonStr);
-                aiSummary.innerHTML = `💡 [${aiResult.category || '未分類'}] ${aiResult.summary}`; aiContent.innerHTML = aiResult.details;
-                myKnowledgeBase[itemName] = aiResult; localStorage.setItem('gym_knowledge_base', JSON.stringify(myKnowledgeBase));
-            } catch (error) { aiSummary.innerHTML = `❌ AI 解析失敗`; aiContent.innerHTML = `<b>錯誤原因：</b><br>${error.message}`; aiContent.style.display = 'block'; document.getElementById('aiToggleIcon').textContent = '收起 🔼'; }
+                myKnowledgeBase[itemName] = aiResult;
+                localStorage.setItem('gym_knowledge_base', JSON.stringify(myKnowledgeBase));
+                renderKnowledgeFound(itemName, { source: 'user', key: itemName, info: aiResult });
+                aiContent.style.display = 'block';
+                document.getElementById('aiToggleIcon').textContent = '收起 🔼';
+            } catch (error) {
+                const rawErr = error.message || String(error);
+                const friendlyHint = rawErr.toLowerCase().includes('prepayment') || rawErr.toLowerCase().includes('quota') || rawErr.toLowerCase().includes('billing')
+                    ? 'Gemini API 額度不足或未啟用帳單，建議改用離線筆記功能。'
+                    : `連線失敗：${rawErr}`;
+                aiSummary.textContent = `⚠️ AI 暫時無法連線（已改回離線模式）`;
+                aiContent.innerHTML = '';
+                const msgDiv = document.createElement('div');
+                msgDiv.textContent = friendlyHint;
+                aiContent.appendChild(msgDiv);
+                const actions = document.createElement('div');
+                actions.className = 'ai-actions';
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'btn-sm btn-sm-success';
+                editBtn.textContent = '✏️ 改用自訂離線筆記';
+                editBtn.onclick = function() { openInlineKnowledgeEditor(itemName, { category: guessMuscle(itemName), summary: '', details: '' }); };
+                actions.appendChild(editBtn);
+                aiContent.appendChild(actions);
+                aiContent.style.display = 'none';
+                document.getElementById('aiToggleIcon').textContent = '展開 🔽';
+            }
         }
 
         function saveRecord() {
@@ -809,16 +1069,18 @@
         // ==================== 📊 數據統計引擎 ====================
         function guessMuscle(itemName) {
             if (customMapping[itemName]) return customMapping[itemName];
-            const exactKey = Object.keys(myKnowledgeBase).find(k => k.toLowerCase() === itemName.toLowerCase());
-            if (exactKey && myKnowledgeBase[exactKey].category) return myKnowledgeBase[exactKey].category;
+            const found = findKnowledgeEntry(itemName);
+            if (found && found.info && found.info.category) {
+                return found.info.category === '手部' ? '手部/其他' : found.info.category;
+            }
             
             const n = itemName.toLowerCase();
-            if (n.includes('chest') || n.includes('fly') || n.includes('push')) return '胸部';
-            if (n.includes('row') || n.includes('lat') || n.includes('pull')) return '背部';
-            if (n.includes('shoulder') || n.includes('deltoid') || n.includes('lateral')) return '肩部';
-            if (n.includes('crunch') || n.includes('ab') || n.includes('core')) return '核心';
-            if (n.includes('hip') || n.includes('abduction') || n.includes('adduction') || n.includes('sadb')) return '臀髖';
-            if (n.includes('leg') || n.includes('squat') || n.includes('calf') || n.includes('lunge')) return '腿部';
+            if (n.includes('chest') || n.includes('fly') || n.includes('push') || n.includes('pec')) return '胸部';
+            if (n.includes('row') || n.includes('lat') || n.includes('pull') || n.includes('下拉') || n.includes('划船') || n.includes('滑船')) return '背部';
+            if (n.includes('shoulder') || n.includes('deltoid') || n.includes('lateral') || n.includes('delt')) return '肩部';
+            if (n.includes('crunch') || n.includes('ab') || n.includes('core') || n.includes('舉腿')) return '核心';
+            if (n.includes('hip') || n.includes('abduction') || n.includes('adduction') || n.includes('sadb') || n.includes('thigh') || n.includes('髖')) return '臀髖';
+            if (n.includes('leg') || n.includes('squat') || n.includes('calf') || n.includes('lunge') || n.includes('腿')) return '腿部';
             return '手部/其他';
         }
 
