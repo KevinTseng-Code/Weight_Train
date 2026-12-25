@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的重訓助手 v3.7</title>
+    <title>我的重訓助手 v3.8</title>
     
     <link rel="manifest" href="manifest.json?v=14">
     <link rel="icon" type="image/png" href="icon.png?v=14" sizes="512x512">
@@ -106,12 +106,12 @@
         .media-empty-bar { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #475569; }
         .btn-link-media { background: #6366f1; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
 
-        .media-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; color: var(--text); }
+        .media-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; color: var(--text); overflow: hidden; }
         .media-card:last-child { margin-bottom: 0; }
         .media-card-title { font-weight: bold; font-size: 14px; color: #0f172a; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
         .media-card-meta { font-size: 12px; color: #64748b; margin-bottom: 8px; }
         .media-card-note { font-size: 13px; color: #334155; background: #f8fafc; padding: 8px 10px; border-radius: 6px; margin-bottom: 10px; line-height: 1.5; }
-        .media-player-box { width: 100%; margin-bottom: 10px; }
+        .media-player-box { width: 100%; margin-bottom: 10px; overflow: hidden; border-radius: 8px; }
         .media-iframe { width: 100%; height: 340px; border: 0; border-radius: 8px; background: #0f172a; display: block; }
         .media-img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 8px; background: #0f172a; display: block; }
         .btn-play-inline { width: 100%; background: #1e293b; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
@@ -140,12 +140,34 @@
         .quick-bind-banner { background: #fefce8; border: 1px solid #fde047; color: #854d0e; padding: 8px 10px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; gap: 8px; }
         .suggestion-row { display: flex; justify-content: space-between; align-items: center; }
         .suggestion-badge { font-size: 12px; color: #6366f1; margin-left: 8px; }
+
+        /* ▶️ YouTube 教學庫與 ⭐ 優先顯示（方式 B）樣式 */
+        .source-switch { display: flex; gap: 6px; margin-bottom: 12px; background: #f1f5f9; padding: 4px; border-radius: 10px; }
+        .source-tab { flex: 1; padding: 9px 6px; border: none; background: transparent; border-radius: 8px; font-size: 13px; font-weight: bold; color: #475569; cursor: pointer; }
+        .source-tab.active { background: white; color: #1d4ed8; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .cat-pill { border: 1px solid var(--border); background: #f8fafc; color: #334155; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .cat-pill.active { background: #2563eb; color: white; border-color: #2563eb; }
+        .source-badge { display: inline-block; font-size: 11px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-right: 4px; vertical-align: middle; }
+        .source-badge-yt { background: #fee2e2; color: #b91c1c; }
+        .source-badge-drive { background: #e0e7ff; color: #3730a3; }
+        .pinned-strip { padding: 10px 12px; background: #fffbeb; border-top: 1px dashed #fcd34d; display: none; flex-direction: column; gap: 8px; }
+        .pinned-strip-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .pinned-strip-title { flex: 1; font-size: 13px; font-weight: bold; color: #92400e; overflow-wrap: anywhere; }
+        .btn-pin-play { background: #f59e0b; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+        .btn-pin-toggle { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 5px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .btn-pin-toggle.pinned { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
+        .player-action-row { display: flex; gap: 6px; }
+        .btn-ext-link { background: #f1f5f9; color: #334155; border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; }
+        .yt-add-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 10px; display: none; }
+        .yt-add-box input, .yt-add-box select { width: 100%; padding: 8px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 6px; background: white; }
+        .btn-add-yt { width: 100%; background: #dc2626; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.7</span></h2>
+        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.8</span></h2>
         <div class="header-actions">
             <span class="btn-settings-wrap">
                 <button class="btn-settings" onclick="openMediaModal()" title="動作影片庫與 Drive 同步">🎬</button>
@@ -180,6 +202,7 @@
                     <span class="ai-summary" id="mediaTipSummary">🎬 動作示範影片</span>
                     <span class="ai-toggle" id="mediaToggleIcon">展開 🔽</span>
                 </div>
+                <div class="pinned-strip" id="mediaPinnedStrip"></div>
                 <div class="media-content" id="mediaTipContent"></div>
                 <div class="media-empty-bar" id="mediaEmptyBar" style="display: none;">
                     <span>🎬 此項目尚無對應的示範影片／影像</span>
@@ -316,41 +339,78 @@
         </div>
     </div>
 
-    <!-- ==================== 🎬 動作影片庫與 Drive 同步 Modal ==================== -->
+    <!-- ==================== 🎬 動作影片庫與 Drive / YouTube 管理 Modal ==================== -->
     <div class="modal-overlay" id="mediaModal">
-        <div class="modal-content" style="max-width: 540px;">
-            <h3 style="margin-bottom: 8px;">🎬 動作影片庫 &amp; Drive 同步</h3>
-            <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 12px;">影片保留於原本 Google Drive 資料夾，可於頁內直接播放並自由選擇對應器材名稱。</p>
+        <div class="modal-content" style="max-width: 560px;">
+            <h3 style="margin-bottom: 8px;">🎬 動作影片庫 &amp; 教學參考</h3>
+            <p style="font-size: 13px; color: #64748b; margin-top: 0; margin-bottom: 10px;">依部位瀏覽 YouTube 教學或自己的實拍影片；看完喜歡的點「⭐ 設為首選」並綁定器材，下次練該器材就會第一時間顯示！</p>
 
-            <button type="button" class="btn-sync-drive" id="btnSyncDrive" onclick="syncFromGoogleDrive()">🔄 檢查 Google Drive 新增影像與影片</button>
-            <div class="sync-status" id="driveSyncStatus"></div>
+            <div class="source-switch">
+                <button type="button" class="source-tab active" id="srcTabYoutube" onclick="switchMediaSource('youtube')">▶️ YouTube 教學 (0)</button>
+                <button type="button" class="source-tab" id="srcTabDrive" onclick="switchMediaSource('drive')">📁 我的實拍 Drive (0)</button>
+            </div>
 
             <div class="quick-bind-banner" id="quickBindBanner">
                 <span id="quickBindText"></span>
                 <button type="button" class="btn-sm btn-sm-muted" onclick="clearQuickBindTarget()">結束挑選</button>
             </div>
 
-            <div class="media-tabs">
-                <button type="button" class="media-tab active" id="tabMediaUnmapped" onclick="switchMediaTab('unmapped')">🆕 待對應 (0)</button>
-                <button type="button" class="media-tab" id="tabMediaMapped" onclick="switchMediaTab('mapped')">📚 已對應 (0)</button>
-                <button type="button" class="media-tab" id="tabMediaIgnored" onclick="switchMediaTab('ignored')">🚫 已忽略 (0)</button>
+            <!-- YouTube 教學控制區 -->
+            <div id="youtubeControls">
+                <button type="button" class="btn-add-yt" onclick="toggleAddYoutubeForm()">➕ 新增 YouTube 影片連結</button>
+                <div class="yt-add-box" id="ytAddBox">
+                    <input type="text" id="ytNewUrl" placeholder="貼上 YouTube 或 Shorts 連結..." autocomplete="off">
+                    <select id="ytNewCategory">
+                        <option value="背部">分類：背部</option>
+                        <option value="胸部">分類：胸部</option>
+                        <option value="肩部">分類：肩部</option>
+                        <option value="手部/其他">分類：手部/其他</option>
+                        <option value="核心">分類：核心</option>
+                        <option value="臀髖">分類：臀髖</option>
+                        <option value="腿部">分類：腿部</option>
+                        <option value="伸展保養">分類：伸展保養</option>
+                        <option value="網球">分類：網球</option>
+                    </select>
+                    <input type="text" id="ytNewTitle" placeholder="自訂標題（選填，留空以連結代稱）" autocomplete="off">
+                    <input type="text" id="ytNewNote" placeholder="動作重點備註（選填）" autocomplete="off">
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn-sm btn-sm-success" style="flex:1;" onclick="addCustomYoutubeVideo()">💾 加入教學庫</button>
+                        <button type="button" class="btn-sm btn-sm-muted" onclick="toggleAddYoutubeForm(false)">取消</button>
+                    </div>
+                </div>
+                <div class="cat-pills" id="ytCategoryPills"></div>
+                <div class="media-filter-bar" style="display:flex;">
+                    <input type="text" id="ytSearchFilter" placeholder="搜尋標題、原標籤或頻道..." oninput="renderMediaModalList()" autocomplete="off" style="flex: 1;">
+                </div>
             </div>
 
-            <div class="media-filter-bar" id="mediaFilterBar" style="display: none;">
-                <select id="mediaMuscleFilter" onchange="renderMediaModalList()" style="flex: 2;">
-                    <option value="">全部部位</option>
-                    <option value="胸部">胸部</option>
-                    <option value="背部">背部</option>
-                    <option value="肩部">肩部</option>
-                    <option value="手部/其他">手部/其他</option>
-                    <option value="核心">核心</option>
-                    <option value="臀髖">臀髖</option>
-                    <option value="腿部">腿部</option>
-                </select>
-                <input type="text" id="mediaSearchFilter" placeholder="搜尋器材或動作..." oninput="renderMediaModalList()" autocomplete="off" style="flex: 3;">
+            <!-- Google Drive 實拍控制區 -->
+            <div id="driveControls" style="display: none;">
+                <button type="button" class="btn-sync-drive" id="btnSyncDrive" onclick="syncFromGoogleDrive()">🔄 檢查 Google Drive 新增影像與影片</button>
+                <div class="sync-status" id="driveSyncStatus"></div>
+
+                <div class="media-tabs">
+                    <button type="button" class="media-tab active" id="tabMediaUnmapped" onclick="switchMediaTab('unmapped')">🆕 待對應 (0)</button>
+                    <button type="button" class="media-tab" id="tabMediaMapped" onclick="switchMediaTab('mapped')">📚 已對應 (0)</button>
+                    <button type="button" class="media-tab" id="tabMediaIgnored" onclick="switchMediaTab('ignored')">🚫 已忽略 (0)</button>
+                </div>
+
+                <div class="media-filter-bar" id="mediaFilterBar" style="display: none;">
+                    <select id="mediaMuscleFilter" onchange="renderMediaModalList()" style="flex: 2;">
+                        <option value="">全部部位</option>
+                        <option value="胸部">胸部</option>
+                        <option value="背部">背部</option>
+                        <option value="肩部">肩部</option>
+                        <option value="手部/其他">手部/其他</option>
+                        <option value="核心">核心</option>
+                        <option value="臀髖">臀髖</option>
+                        <option value="腿部">腿部</option>
+                    </select>
+                    <input type="text" id="mediaSearchFilter" placeholder="搜尋器材或動作..." oninput="renderMediaModalList()" autocomplete="off" style="flex: 3;">
+                </div>
             </div>
 
-            <div id="mediaModalList" style="max-height: 54vh; overflow-y: auto; padding-right: 2px; margin-bottom: 12px;"></div>
+            <div id="mediaModalList" style="max-height: 52vh; overflow-y: auto; padding-right: 2px; margin-bottom: 12px;"></div>
 
             <div class="modal-buttons">
                 <button class="btn-close" onclick="closeMediaModal()">關閉</button>
@@ -383,12 +443,16 @@
         let customMapping = JSON.parse(localStorage.getItem('gym_custom_mapping')) || {};
         const muscleCategories = ['胸部', '背部', '肩部', '手部/其他', '核心', '臀髖', '腿部'];
 
-        // ==================== 🎬 動作影片庫與 Google Drive 設定 ====================
+        // ==================== 🎬 動作影片庫（Drive 實拍 + YouTube 教學）設定 ====================
         const DEFAULT_DRIVE_FOLDER_ID = '1rsR_ACy0kaZdkCS1aWKJ4LMLWfSFmE-d';
+        const youtubeCategories = ['背部', '胸部', '肩部', '手部/其他', '核心', '臀髖', '腿部', '伸展保養', '網球'];
         let driveFolderId = localStorage.getItem('gym_drive_folder_id') || DEFAULT_DRIVE_FOLDER_ID;
         let driveApiKey = localStorage.getItem('gym_drive_api_key') || '';
         let mediaLibrary = JSON.parse(localStorage.getItem('gym_media_library')) || {};
+        let youtubeLibrary = JSON.parse(localStorage.getItem('gym_youtube_library')) || {};
         let currentMediaItem = '';
+        let activeMediaSource = 'youtube';
+        let activeYoutubeCategory = '';
         let activeMediaTab = 'unmapped';
         let quickBindTargetItem = '';
 
@@ -409,6 +473,7 @@
             updateLogList(); setupAutocomplete(); setupBlurEvent();
             loadOfflineKnowledgeBase();
             loadDefaultMediaManifest();
+            loadDefaultYoutubeManifest();
         };
 
         // 🌟 智慧換日機制：App 從背景切換回來時，如果是「新的一天」，自動將日期改為今天
@@ -658,12 +723,13 @@
         function exportFullJSON() {
             const backup = {
                 exportedAt: new Date().toISOString(),
-                version: '3.7',
+                version: '3.8',
                 gym_records: myRecords,
                 gym_unique_names: exerciseUniqueNames,
                 gym_custom_mapping: customMapping,
                 gym_knowledge_base: myKnowledgeBase,
                 gym_media_library: mediaLibrary,
+                gym_youtube_library: youtubeLibrary,
                 gym_drive_folder_id: driveFolderId
             };
             const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8;' });
@@ -705,6 +771,10 @@
                             mediaLibrary = Object.assign({}, mediaLibrary, data.gym_media_library);
                             saveMediaLibrary();
                         }
+                        if (data.gym_youtube_library && typeof data.gym_youtube_library === 'object') {
+                            youtubeLibrary = Object.assign({}, youtubeLibrary, data.gym_youtube_library);
+                            saveYoutubeLibrary();
+                        }
                         updateLogList();
                         updatePendingMediaBadge();
                         alert(`完整備份還原完成！（合併新增 ${added} 筆訓練紀錄，並同步器材與影片對應清單）`);
@@ -734,11 +804,12 @@
                         const nameSpan = document.createElement('span');
                         nameSpan.textContent = match;
                         div.appendChild(nameSpan);
-                        const mediaCount = getMediaForItem(match).length;
-                        if (mediaCount > 0) {
+                        const linkedMedia = getMediaForItem(match);
+                        if (linkedMedia.length > 0) {
+                            const hasPinned = linkedMedia.some(m => m.pinned);
                             const badge = document.createElement('span');
                             badge.className = 'suggestion-badge';
-                            badge.textContent = `🎬 ${mediaCount}`;
+                            badge.textContent = `${hasPinned ? '⭐ ' : ''}🎬 ${linkedMedia.length}`;
                             div.appendChild(badge);
                         }
                         div.addEventListener('click', function() { inputItem.value = match; box.style.display = 'none'; processItemSelection(match); });
@@ -757,6 +828,8 @@
             document.getElementById('aiTipContent').style.display = 'none';
             document.getElementById('aiToggleIcon').textContent = '展開 🔽';
             document.getElementById('mediaTipBox').style.display = 'none';
+            document.getElementById('mediaPinnedStrip').style.display = 'none';
+            document.getElementById('mediaPinnedStrip').innerHTML = '';
             document.getElementById('mediaTipContent').style.display = 'none';
             document.getElementById('mediaTipContent').innerHTML = '';
             document.getElementById('mediaToggleIcon').textContent = '展開 🔽';
@@ -1169,15 +1242,19 @@
             trendChartInst = new Chart(ctx, { type: 'line', data: { labels: dates, datasets: [ { label: '最大重量 (PR)', data: prData, borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', yAxisID: 'y', tension: 0.3, fill: true }, { label: '總容量 (kg)', data: volData, borderColor: '#3b82f6', borderDash: [5, 5], yAxisID: 'y1', tension: 0.3 } ] }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, scales: { y: { type: 'linear', display: true, position: 'left', title: {display: true, text: '重量(kg)'} }, y1: { type: 'linear', display: true, position: 'right', grid: {drawOnChartArea: false}, title: {display: true, text: '容量(kg)'} } } } });
         }
 
-        // ==================== 🎬 動作影片庫、頁內播放與 Google Drive 同步引擎 ====================
+        // ==================== 🎬 動作影片庫（Drive 實拍 + YouTube 教學）與 ⭐ 優先顯示引擎 ====================
         function saveMediaLibrary() {
             localStorage.setItem('gym_media_library', JSON.stringify(mediaLibrary));
             updatePendingMediaBadge();
         }
 
+        function saveYoutubeLibrary() {
+            localStorage.setItem('gym_youtube_library', JSON.stringify(youtubeLibrary));
+        }
+
         async function loadDefaultMediaManifest() {
             try {
-                const res = await fetch('videos.json?v=36');
+                const res = await fetch('videos.json?v=38');
                 if (!res.ok) return;
                 const data = await res.json();
                 if (data && data.folderId && !localStorage.getItem('gym_drive_folder_id')) {
@@ -1191,12 +1268,14 @@
                         if (entry && entry.id && !mediaLibrary[entry.id]) {
                             mediaLibrary[entry.id] = {
                                 id: entry.id,
+                                source: 'drive',
                                 name: entry.name || '',
                                 mimeType: entry.mimeType || 'video/mp4',
                                 muscle: entry.muscle || '',
                                 items: Array.isArray(entry.items) ? [...entry.items] : [],
                                 title: entry.title || entry.name || '未命名影片',
                                 note: entry.note || '',
+                                pinned: !!entry.pinned,
                                 ignored: !!entry.ignored
                             };
                             changed = true;
@@ -1212,14 +1291,57 @@
             }
         }
 
+        async function loadDefaultYoutubeManifest() {
+            try {
+                const res = await fetch('youtube_videos.json?v=38');
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && Array.isArray(data.videos)) {
+                    let changed = false;
+                    data.videos.forEach(v => {
+                        if (v && v.id && !youtubeLibrary[v.id]) {
+                            youtubeLibrary[v.id] = {
+                                id: v.id,
+                                source: 'youtube',
+                                url: v.url || `https://youtube.com/shorts/${v.id}`,
+                                category: v.category || '背部',
+                                title: v.title || 'YouTube 教學影片',
+                                author: v.author || '',
+                                note: v.note || '',
+                                embedRestricted: !!v.embedRestricted,
+                                items: Array.isArray(v.items) ? [...v.items] : [],
+                                pinned: !!v.pinned,
+                                ignored: !!v.ignored
+                            };
+                            changed = true;
+                        }
+                    });
+                    if (changed) saveYoutubeLibrary();
+                }
+            } catch (err) {
+                console.warn('無法載入預設 YouTube 教學清單 youtube_videos.json:', err);
+            } finally {
+                if (inputItem.value.trim()) renderMediaForItem(inputItem.value.trim());
+            }
+        }
+
         function getMediaList() {
-            return Object.values(mediaLibrary);
+            return Object.values(mediaLibrary).map(m => Object.assign({ source: 'drive', pinned: false }, m));
+        }
+
+        function getYoutubeList() {
+            return Object.values(youtubeLibrary).map(v => Object.assign({ source: 'youtube', pinned: false }, v));
         }
 
         function getMediaForItem(itemName) {
             const target = (itemName || '').trim().toLowerCase();
             if (!target) return [];
-            return getMediaList().filter(m => !m.ignored && Array.isArray(m.items) && m.items.some(it => (it || '').trim().toLowerCase() === target));
+            const driveMatches = getMediaList().filter(m => !m.ignored && Array.isArray(m.items) && m.items.some(it => (it || '').trim().toLowerCase() === target));
+            const ytMatches = getYoutubeList().filter(v => !v.ignored && Array.isArray(v.items) && v.items.some(it => (it || '').trim().toLowerCase() === target));
+            return [...driveMatches, ...ytMatches].sort((a, b) => {
+                if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+                return 0;
+            });
         }
 
         function getAllSelectableEquipmentNames() {
@@ -1229,18 +1351,30 @@
             getMediaList().forEach(m => {
                 if (Array.isArray(m.items)) m.items.forEach(n => { if (n && n.trim()) set.add(n.trim()); });
             });
+            getYoutubeList().forEach(v => {
+                if (Array.isArray(v.items)) v.items.forEach(n => { if (n && n.trim()) set.add(n.trim()); });
+            });
             return [...set].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
         }
 
         function renameEquipmentInMediaLibrary(oldName, newName) {
-            let changed = false;
-            getMediaList().forEach(m => {
+            let changedDrive = false;
+            Object.values(mediaLibrary).forEach(m => {
                 if (Array.isArray(m.items) && m.items.includes(oldName)) {
                     m.items = [...new Set(m.items.map(it => it === oldName ? newName : it))];
-                    changed = true;
+                    changedDrive = true;
                 }
             });
-            if (changed) saveMediaLibrary();
+            if (changedDrive) saveMediaLibrary();
+
+            let changedYt = false;
+            Object.values(youtubeLibrary).forEach(v => {
+                if (Array.isArray(v.items) && v.items.includes(oldName)) {
+                    v.items = [...new Set(v.items.map(it => it === oldName ? newName : it))];
+                    changedYt = true;
+                }
+            });
+            if (changedYt) saveYoutubeLibrary();
         }
 
         function updatePendingMediaBadge() {
@@ -1255,10 +1389,11 @@
             }
         }
 
-        function renderMediaForItem(itemName) {
+        function renderMediaForItem(itemName, autoPlayMediaKey) {
             const boxEl = document.getElementById('mediaTipBox');
             const headerEl = document.getElementById('mediaTipHeader');
             const summaryEl = document.getElementById('mediaTipSummary');
+            const pinnedStripEl = document.getElementById('mediaPinnedStrip');
             const contentEl = document.getElementById('mediaTipContent');
             const emptyBarEl = document.getElementById('mediaEmptyBar');
             const toggleIconEl = document.getElementById('mediaToggleIcon');
@@ -1275,6 +1410,8 @@
 
             if (matches.length === 0) {
                 headerEl.style.display = 'none';
+                pinnedStripEl.style.display = 'none';
+                pinnedStripEl.innerHTML = '';
                 contentEl.style.display = 'none';
                 contentEl.innerHTML = '';
                 emptyBarEl.style.display = 'flex';
@@ -1283,10 +1420,49 @@
 
             emptyBarEl.style.display = 'none';
             headerEl.style.display = 'flex';
-            summaryEl.textContent = `🎬 我的動作示範 (${matches.length} 筆)`;
+            const pinnedList = matches.filter(m => m.pinned);
+            summaryEl.textContent = `🎬 動作示範 (${matches.length} 筆${pinnedList.length > 0 ? `｜⭐ 首選 ${pinnedList.length}` : ''})`;
 
-            if (wasExpanded) {
-                renderInlineMediaCards(matches, contentEl);
+            // 方式 B：若有 ⭐ 首選影片，未展開時也第一時間在外層露出標題＋一鍵立刻播放鈕！
+            pinnedStripEl.innerHTML = '';
+            if (pinnedList.length > 0 && !wasExpanded && !autoPlayMediaKey) {
+                pinnedList.slice(0, 2).forEach(pm => {
+                    const row = document.createElement('div');
+                    row.className = 'pinned-strip-row';
+
+                    const titleWrap = document.createElement('div');
+                    titleWrap.className = 'pinned-strip-title';
+                    const badge = document.createElement('span');
+                    badge.className = 'source-badge ' + (pm.source === 'youtube' ? 'source-badge-yt' : 'source-badge-drive');
+                    badge.textContent = pm.source === 'youtube' ? '▶️ YT' : '📁 實拍';
+                    titleWrap.appendChild(badge);
+                    const txt = document.createElement('span');
+                    txt.textContent = `⭐ ${pm.title || pm.name}`;
+                    titleWrap.appendChild(txt);
+
+                    const playNowBtn = document.createElement('button');
+                    playNowBtn.type = 'button';
+                    playNowBtn.className = 'btn-pin-play';
+                    playNowBtn.textContent = pm.embedRestricted ? '↗ 開啟 YT' : '▶️ 立刻播放';
+                    playNowBtn.onclick = function() {
+                        if (pm.embedRestricted && pm.url) {
+                            window.open(pm.url, '_blank', 'noopener');
+                            return;
+                        }
+                        renderMediaForItem(trimmed, `${pm.source}:${pm.id}`);
+                    };
+
+                    row.appendChild(titleWrap);
+                    row.appendChild(playNowBtn);
+                    pinnedStripEl.appendChild(row);
+                });
+                pinnedStripEl.style.display = 'flex';
+            } else {
+                pinnedStripEl.style.display = 'none';
+            }
+
+            if (wasExpanded || autoPlayMediaKey) {
+                renderInlineMediaCards(matches, contentEl, autoPlayMediaKey || '');
                 contentEl.style.display = 'block';
                 toggleIconEl.textContent = '收起 🔼';
             } else {
@@ -1298,24 +1474,29 @@
 
         function toggleMediaTipDetails() {
             const contentEl = document.getElementById('mediaTipContent');
+            const pinnedStripEl = document.getElementById('mediaPinnedStrip');
             const toggleIconEl = document.getElementById('mediaToggleIcon');
             if (!currentMediaItem) return;
             if (contentEl.style.display === 'none') {
                 const matches = getMediaForItem(currentMediaItem);
-                renderInlineMediaCards(matches, contentEl);
+                renderInlineMediaCards(matches, contentEl, '');
+                pinnedStripEl.style.display = 'none';
                 contentEl.style.display = 'block';
                 toggleIconEl.textContent = '收起 🔼';
             } else {
                 contentEl.style.display = 'none';
                 contentEl.innerHTML = '';
                 toggleIconEl.textContent = '展開 🔽';
+                renderMediaForItem(currentMediaItem);
             }
         }
 
-        function renderInlineMediaCards(list, container) {
+        function renderInlineMediaCards(list, container, autoPlayMediaKey) {
             container.innerHTML = '';
-            const autoMountVideo = list.length === 1;
+            const autoMountSingle = list.length === 1;
             list.forEach(m => {
+                const key = `${m.source}:${m.id}`;
+                const autoMountVideo = autoMountSingle || (autoPlayMediaKey && autoPlayMediaKey === key);
                 container.appendChild(buildMediaCard(m, { autoMountVideo, context: 'record' }));
             });
         }
@@ -1325,28 +1506,60 @@
             const card = document.createElement('div');
             card.className = 'media-card';
 
-            const isImage = (m.mimeType || '').toLowerCase().startsWith('image/');
+            const isYT = m.source === 'youtube';
+            const isImage = !isYT && (m.mimeType || '').toLowerCase().startsWith('image/');
+            const catLabel = isYT ? (m.category || '') : (m.muscle || '');
 
-            // 標題列
+            // 標題列（來源標籤 + 標題 + ⭐ 首選切換 + ✏️ 編輯）
             const titleRow = document.createElement('div');
             titleRow.className = 'media-card-title';
             const titleText = document.createElement('span');
-            const musclePrefix = m.muscle ? `[${m.muscle}] ` : '';
-            titleText.textContent = `${isImage ? '🖼️' : '🎬'} ${musclePrefix}${m.title || m.name}`;
+            titleText.style.flex = '1';
+
+            const srcBadge = document.createElement('span');
+            srcBadge.className = 'source-badge ' + (isYT ? 'source-badge-yt' : 'source-badge-drive');
+            srcBadge.textContent = isYT ? '▶️ YouTube' : '📁 實拍';
+            titleText.appendChild(srcBadge);
+
+            const labelTxt = document.createElement('span');
+            const catPrefix = catLabel ? `[${catLabel}] ` : '';
+            labelTxt.textContent = `${catPrefix}${m.title || m.name || m.id}`;
+            titleText.appendChild(labelTxt);
             titleRow.appendChild(titleText);
+
+            const headerBtns = document.createElement('div');
+            headerBtns.style.display = 'flex';
+            headerBtns.style.gap = '4px';
+            headerBtns.style.flexShrink = '0';
+
+            if (!m.ignored) {
+                const pinBtn = document.createElement('button');
+                pinBtn.type = 'button';
+                pinBtn.className = 'btn-pin-toggle' + (m.pinned ? ' pinned' : '');
+                pinBtn.textContent = m.pinned ? '⭐ 首選' : '☆ 設首選';
+                pinBtn.title = '設為優先顯示，下次選到對應器材時第一時間露出';
+                pinBtn.onclick = function() {
+                    togglePinMedia(m.source, m.id);
+                };
+                headerBtns.appendChild(pinBtn);
+            }
 
             const editToggleBtn = document.createElement('button');
             editToggleBtn.type = 'button';
             editToggleBtn.className = 'btn-sm btn-sm-muted';
             editToggleBtn.textContent = '✏️';
-            editToggleBtn.title = '編輯標題、部位與備註';
-            titleRow.appendChild(editToggleBtn);
+            editToggleBtn.title = '編輯標題、分類與備註';
+            headerBtns.appendChild(editToggleBtn);
+
+            titleRow.appendChild(headerBtns);
             card.appendChild(titleRow);
 
-            // 檔名資訊
+            // 來源資訊
             const meta = document.createElement('div');
             meta.className = 'media-card-meta';
-            meta.textContent = `Drive 檔名：${m.name || m.id}`;
+            meta.textContent = isYT
+                ? (m.author ? `頻道：${m.author}` : `YouTube ID：${m.id}`)
+                : `Drive 檔名：${m.name || m.id}`;
             card.appendChild(meta);
 
             // 動作備註
@@ -1367,8 +1580,61 @@
                 img.alt = m.title || m.name;
                 img.src = `https://drive.google.com/thumbnail?id=${encodeURIComponent(m.id)}&sz=w1200`;
                 playerBox.appendChild(img);
+            } else if (isYT) {
+                const ytExternalUrl = m.url || `https://youtube.com/shorts/${encodeURIComponent(m.id)}`;
+                const mountYtIframe = () => {
+                    playerBox.innerHTML = '';
+                    const iframe = document.createElement('iframe');
+                    iframe.className = 'media-iframe';
+                    iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(m.id)}?rel=0&playsinline=1`;
+                    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+                    iframe.allowFullscreen = true;
+                    playerBox.appendChild(iframe);
+                    const extHint = document.createElement('div');
+                    extHint.style.textAlign = 'right';
+                    extHint.style.marginTop = '4px';
+                    const extA = document.createElement('a');
+                    extA.href = ytExternalUrl;
+                    extA.target = '_blank';
+                    extA.rel = 'noopener';
+                    extA.style.fontSize = '12px';
+                    extA.style.color = '#2563eb';
+                    extA.textContent = '↗ 若無法內嵌播放，點此用 YouTube 開啟';
+                    extHint.appendChild(extA);
+                    playerBox.appendChild(extHint);
+                };
+                if (m.embedRestricted) {
+                    const extBtn = document.createElement('a');
+                    extBtn.href = ytExternalUrl;
+                    extBtn.target = '_blank';
+                    extBtn.rel = 'noopener';
+                    extBtn.className = 'btn-play-inline';
+                    extBtn.style.textDecoration = 'none';
+                    extBtn.textContent = '↗ 此片限制內嵌，點此於 YouTube 觀看';
+                    playerBox.appendChild(extBtn);
+                } else if (options.autoMountVideo) {
+                    mountYtIframe();
+                } else {
+                    const actionRow = document.createElement('div');
+                    actionRow.className = 'player-action-row';
+                    const playBtn = document.createElement('button');
+                    playBtn.type = 'button';
+                    playBtn.className = 'btn-play-inline';
+                    playBtn.style.flex = '1';
+                    playBtn.textContent = '▶️ 頁內直接播放';
+                    playBtn.onclick = mountYtIframe;
+                    const extA = document.createElement('a');
+                    extA.href = ytExternalUrl;
+                    extA.target = '_blank';
+                    extA.rel = 'noopener';
+                    extA.className = 'btn-ext-link';
+                    extA.textContent = '↗ YT';
+                    actionRow.appendChild(playBtn);
+                    actionRow.appendChild(extA);
+                    playerBox.appendChild(actionRow);
+                }
             } else {
-                const mountIframe = () => {
+                const mountDriveIframe = () => {
                     playerBox.innerHTML = '';
                     const iframe = document.createElement('iframe');
                     iframe.className = 'media-iframe';
@@ -1378,32 +1644,47 @@
                     playerBox.appendChild(iframe);
                 };
                 if (options.autoMountVideo) {
-                    mountIframe();
+                    mountDriveIframe();
                 } else {
                     const playBtn = document.createElement('button');
                     playBtn.type = 'button';
                     playBtn.className = 'btn-play-inline';
                     playBtn.textContent = '▶️ 頁內直接播放影片';
-                    playBtn.onclick = mountIframe;
+                    playBtn.onclick = mountDriveIframe;
                     playerBox.appendChild(playBtn);
                 }
             }
             card.appendChild(playerBox);
 
-            // 若是從某器材點「從影片庫對應」開啟，顯示一鍵綁定按鈕
+            // 若是從某器材點「從影片庫對應」開啟，顯示一鍵綁定（含設首選）按鈕
             if (options.context === 'modal' && quickBindTargetItem && !m.ignored) {
                 const alreadyBound = (m.items || []).some(it => it.toLowerCase() === quickBindTargetItem.toLowerCase());
+                const quickRow = document.createElement('div');
+                quickRow.style.display = 'flex';
+                quickRow.style.gap = '6px';
+                quickRow.style.marginBottom = '8px';
+
                 const quickBtn = document.createElement('button');
                 quickBtn.type = 'button';
                 quickBtn.className = 'btn-sm ' + (alreadyBound ? 'btn-sm-muted' : 'btn-sm-success');
-                quickBtn.style.width = '100%';
-                quickBtn.style.marginBottom = '8px';
-                quickBtn.textContent = alreadyBound ? `✅ 已綁定到「${quickBindTargetItem}」` : `➕ 一鍵綁定到「${quickBindTargetItem}」`;
+                quickBtn.style.flex = '1';
+                quickBtn.textContent = alreadyBound ? `✅ 已綁定到「${quickBindTargetItem}」` : `➕ 綁定到「${quickBindTargetItem}」`;
                 quickBtn.disabled = alreadyBound;
                 quickBtn.onclick = function() {
-                    bindMediaToEquipment(m.id, quickBindTargetItem);
+                    bindMediaToEquipment(m.source, m.id, quickBindTargetItem, false);
                 };
-                card.appendChild(quickBtn);
+
+                const quickPinBtn = document.createElement('button');
+                quickPinBtn.type = 'button';
+                quickPinBtn.className = 'btn-pin-play';
+                quickPinBtn.textContent = '⭐ 綁定並設首選';
+                quickPinBtn.onclick = function() {
+                    bindMediaToEquipment(m.source, m.id, quickBindTargetItem, true);
+                };
+
+                quickRow.appendChild(quickBtn);
+                if (!alreadyBound || !m.pinned) quickRow.appendChild(quickPinBtn);
+                card.appendChild(quickRow);
             }
 
             // 已對應器材標籤（chips）
@@ -1422,8 +1703,8 @@
                 if (boundItems.length === 0) {
                     const emptySpan = document.createElement('span');
                     emptySpan.style.fontSize = '12px';
-                    emptySpan.style.color = '#d97706';
-                    emptySpan.textContent = '尚未指定器材，請從下方選擇';
+                    emptySpan.style.color = '#64748b';
+                    emptySpan.textContent = isYT ? '尚未綁定特定器材（看完喜歡可由下方綁定並按 ⭐ 設首選）' : '尚未指定器材，請從下方選擇';
                     chipsWrap.appendChild(emptySpan);
                 } else {
                     boundItems.forEach(eqName => {
@@ -1437,7 +1718,7 @@
                         rmBtn.textContent = '×';
                         rmBtn.title = `移除與「${eqName}」的對應`;
                         rmBtn.onclick = function() {
-                            unbindMediaFromEquipment(m.id, eqName);
+                            unbindMediaFromEquipment(m.source, m.id, eqName);
                         };
                         chip.appendChild(rmBtn);
                         chipsWrap.appendChild(chip);
@@ -1465,27 +1746,43 @@
                 newOpt.textContent = '➕ 手動輸入新器材名稱...';
                 sel.appendChild(newOpt);
 
-                const addBtn = document.createElement('button');
-                addBtn.type = 'button';
-                addBtn.className = 'btn-sm btn-sm-primary';
-                addBtn.textContent = '+ 綁定';
-                addBtn.onclick = function() {
+                const resolveChosen = () => {
                     let chosen = sel.value;
-                    if (!chosen) { alert('請先選擇要對應的器材名稱'); return; }
+                    if (!chosen) { alert('請先選擇要對應的器材名稱'); return ''; }
                     if (chosen === '__NEW_EQ__') {
                         const typed = prompt('請輸入新的器材名稱（會同步加入器材清單）：');
-                        if (!typed || !typed.trim()) return;
+                        if (!typed || !typed.trim()) return '';
                         chosen = typed.trim();
                         if (!exerciseUniqueNames.includes(chosen)) {
                             exerciseUniqueNames.push(chosen);
                             localStorage.setItem('gym_unique_names', JSON.stringify(exerciseUniqueNames));
                         }
                     }
-                    bindMediaToEquipment(m.id, chosen);
+                    return chosen;
+                };
+
+                const addBtn = document.createElement('button');
+                addBtn.type = 'button';
+                addBtn.className = 'btn-sm btn-sm-primary';
+                addBtn.textContent = '+ 綁定';
+                addBtn.onclick = function() {
+                    const chosen = resolveChosen();
+                    if (chosen) bindMediaToEquipment(m.source, m.id, chosen, false);
+                };
+
+                const addPinBtn = document.createElement('button');
+                addPinBtn.type = 'button';
+                addPinBtn.className = 'btn-pin-play';
+                addPinBtn.textContent = '⭐ 綁定首選';
+                addPinBtn.title = '綁定此器材並設為優先顯示';
+                addPinBtn.onclick = function() {
+                    const chosen = resolveChosen();
+                    if (chosen) bindMediaToEquipment(m.source, m.id, chosen, true);
                 };
 
                 bindRow.appendChild(sel);
                 bindRow.appendChild(addBtn);
+                bindRow.appendChild(addPinBtn);
                 card.appendChild(bindRow);
             }
 
@@ -1505,18 +1802,19 @@
             titleInput.style.padding = '8px';
             titleInput.style.fontSize = '13px';
 
-            const muscleSel = document.createElement('select');
-            muscleSel.style.marginBottom = '6px';
-            muscleSel.style.padding = '8px';
-            muscleSel.style.fontSize = '13px';
+            const catSel = document.createElement('select');
+            catSel.style.marginBottom = '6px';
+            catSel.style.padding = '8px';
+            catSel.style.fontSize = '13px';
             const emptyM = document.createElement('option');
-            emptyM.value = ''; emptyM.textContent = '-- 部位分類（選填） --';
-            muscleSel.appendChild(emptyM);
-            muscleCategories.forEach(cat => {
+            emptyM.value = ''; emptyM.textContent = '-- 分類（選填） --';
+            catSel.appendChild(emptyM);
+            const catOptions = isYT ? youtubeCategories : muscleCategories;
+            catOptions.forEach(cat => {
                 const o = document.createElement('option');
                 o.value = cat; o.textContent = cat;
-                if (cat === m.muscle) o.selected = true;
-                muscleSel.appendChild(o);
+                if (cat === catLabel) o.selected = true;
+                catSel.appendChild(o);
             });
 
             const noteInput = document.createElement('input');
@@ -1538,27 +1836,30 @@
             saveMetaBtn.style.flex = '1';
             saveMetaBtn.textContent = '💾 儲存說明';
             saveMetaBtn.onclick = function() {
-                mediaLibrary[m.id].title = titleInput.value.trim() || m.name;
-                mediaLibrary[m.id].muscle = muscleSel.value;
-                mediaLibrary[m.id].note = noteInput.value.trim();
-                saveMediaLibrary();
+                const store = isYT ? youtubeLibrary : mediaLibrary;
+                store[m.id].title = titleInput.value.trim() || m.name || m.id;
+                if (isYT) store[m.id].category = catSel.value;
+                else store[m.id].muscle = catSel.value;
+                store[m.id].note = noteInput.value.trim();
+                if (isYT) saveYoutubeLibrary(); else saveMediaLibrary();
                 refreshAllMediaViews();
             };
 
             const ignoreBtn = document.createElement('button');
             ignoreBtn.type = 'button';
             ignoreBtn.className = 'btn-sm ' + (m.ignored ? 'btn-sm-primary' : 'btn-sm-danger');
-            ignoreBtn.textContent = m.ignored ? '↩️ 復原' : '🚫 忽略此檔';
+            ignoreBtn.textContent = m.ignored ? '↩️ 復原' : (isYT ? '🗑️ 隱藏此片' : '🚫 忽略此檔');
             ignoreBtn.onclick = function() {
-                mediaLibrary[m.id].ignored = !m.ignored;
-                saveMediaLibrary();
+                const store = isYT ? youtubeLibrary : mediaLibrary;
+                store[m.id].ignored = !m.ignored;
+                if (isYT) saveYoutubeLibrary(); else saveMediaLibrary();
                 refreshAllMediaViews();
             };
 
             editActions.appendChild(saveMetaBtn);
             editActions.appendChild(ignoreBtn);
             editBox.appendChild(titleInput);
-            editBox.appendChild(muscleSel);
+            editBox.appendChild(catSel);
             editBox.appendChild(noteInput);
             editBox.appendChild(editActions);
             card.appendChild(editBox);
@@ -1567,7 +1868,6 @@
                 editBox.style.display = editBox.style.display === 'none' ? 'block' : 'none';
             };
 
-            // 若在「已忽略」頁籤，直接給一顆顯眼的復原鈕
             if (m.ignored) {
                 const restoreBtn = document.createElement('button');
                 restoreBtn.type = 'button';
@@ -1575,8 +1875,9 @@
                 restoreBtn.style.width = '100%';
                 restoreBtn.textContent = '↩️ 復原為有效影片／影像';
                 restoreBtn.onclick = function() {
-                    mediaLibrary[m.id].ignored = false;
-                    saveMediaLibrary();
+                    const store = isYT ? youtubeLibrary : mediaLibrary;
+                    store[m.id].ignored = false;
+                    if (isYT) saveYoutubeLibrary(); else saveMediaLibrary();
                     refreshAllMediaViews();
                 };
                 card.appendChild(restoreBtn);
@@ -1585,27 +1886,85 @@
             return card;
         }
 
-        function bindMediaToEquipment(mediaId, eqName) {
-            const entry = mediaLibrary[mediaId];
+        function togglePinMedia(source, mediaId) {
+            const store = source === 'youtube' ? youtubeLibrary : mediaLibrary;
+            const entry = store[mediaId];
+            if (!entry) return;
+            entry.pinned = !entry.pinned;
+            if (source === 'youtube') saveYoutubeLibrary(); else saveMediaLibrary();
+            refreshAllMediaViews();
+        }
+
+        function bindMediaToEquipment(source, mediaId, eqName, setPinned) {
+            const store = source === 'youtube' ? youtubeLibrary : mediaLibrary;
+            const entry = store[mediaId];
             if (!entry || !eqName) return;
             if (!Array.isArray(entry.items)) entry.items = [];
             if (!entry.items.some(it => it.toLowerCase() === eqName.toLowerCase())) {
                 entry.items.push(eqName);
             }
-            if (!entry.muscle) {
+            if (source === 'drive' && !entry.muscle) {
                 const guessed = guessMuscle(eqName);
                 if (guessed) entry.muscle = guessed;
             }
+            if (setPinned) entry.pinned = true;
             entry.ignored = false;
-            saveMediaLibrary();
+            if (source === 'youtube') saveYoutubeLibrary(); else saveMediaLibrary();
             refreshAllMediaViews();
         }
 
-        function unbindMediaFromEquipment(mediaId, eqName) {
-            const entry = mediaLibrary[mediaId];
+        function unbindMediaFromEquipment(source, mediaId, eqName) {
+            const store = source === 'youtube' ? youtubeLibrary : mediaLibrary;
+            const entry = store[mediaId];
             if (!entry || !Array.isArray(entry.items)) return;
             entry.items = entry.items.filter(it => it !== eqName);
-            saveMediaLibrary();
+            if (source === 'youtube') saveYoutubeLibrary(); else saveMediaLibrary();
+            refreshAllMediaViews();
+        }
+
+        function extractYoutubeId(rawUrl) {
+            const s = (rawUrl || '').trim();
+            const m = s.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+            if (m) return m[1];
+            if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+            return '';
+        }
+
+        function toggleAddYoutubeForm(forceState) {
+            const el = document.getElementById('ytAddBox');
+            const show = (typeof forceState === 'boolean') ? forceState : (el.style.display !== 'block');
+            el.style.display = show ? 'block' : 'none';
+            if (show) document.getElementById('ytNewUrl').focus();
+        }
+
+        function addCustomYoutubeVideo() {
+            const rawUrl = document.getElementById('ytNewUrl').value.trim();
+            const category = document.getElementById('ytNewCategory').value;
+            const title = document.getElementById('ytNewTitle').value.trim();
+            const note = document.getElementById('ytNewNote').value.trim();
+            const vid = extractYoutubeId(rawUrl);
+            if (!vid) { alert('請貼上有效的 YouTube 或 Shorts 連結！'); return; }
+
+            const isShort = rawUrl.includes('/shorts/');
+            youtubeLibrary[vid] = {
+                id: vid,
+                source: 'youtube',
+                url: isShort ? `https://youtube.com/shorts/${vid}` : `https://youtu.be/${vid}`,
+                category: category || '背部',
+                title: title || `YouTube 教學 (${vid})`,
+                author: '',
+                note: note,
+                embedRestricted: false,
+                items: quickBindTargetItem ? [quickBindTargetItem] : [],
+                pinned: false,
+                ignored: false
+            };
+            saveYoutubeLibrary();
+            document.getElementById('ytNewUrl').value = '';
+            document.getElementById('ytNewTitle').value = '';
+            document.getElementById('ytNewNote').value = '';
+            toggleAddYoutubeForm(false);
+            activeYoutubeCategory = category;
             refreshAllMediaViews();
         }
 
@@ -1620,18 +1979,27 @@
             quickBindTargetItem = (targetItemName || '').trim();
             const banner = document.getElementById('quickBindBanner');
             if (quickBindTargetItem) {
-                document.getElementById('quickBindText').textContent = `正在為「${quickBindTargetItem}」挑選示範影片／影像`;
+                document.getElementById('quickBindText').textContent = `正在為「${quickBindTargetItem}」挑選示範影片／教學`;
                 banner.style.display = 'flex';
             } else {
                 banner.style.display = 'none';
             }
 
-            const unmappedCount = getMediaList().filter(m => !m.ignored && (!m.items || m.items.length === 0)).length;
-            activeMediaTab = (quickBindTargetItem || unmappedCount === 0) ? 'mapped' : 'unmapped';
-            if (unmappedCount > 0 && !quickBindTargetItem) activeMediaTab = 'unmapped';
+            const unmappedDrive = getMediaList().filter(m => !m.ignored && (!m.items || m.items.length === 0)).length;
+            if (unmappedDrive > 0 && !quickBindTargetItem) {
+                activeMediaSource = 'drive';
+                activeMediaTab = 'unmapped';
+            } else {
+                activeMediaSource = 'youtube';
+                activeMediaTab = 'mapped';
+                if (quickBindTargetItem) {
+                    const guessed = guessMuscle(quickBindTargetItem);
+                    activeYoutubeCategory = youtubeCategories.includes(guessed) ? guessed : '';
+                }
+            }
 
             document.getElementById('mediaModal').style.display = 'flex';
-            switchMediaTab(activeMediaTab);
+            switchMediaSource(activeMediaSource);
         }
 
         function openMediaModalForCurrentItem() {
@@ -1647,7 +2015,25 @@
         function closeMediaModal() {
             document.getElementById('mediaModal').style.display = 'none';
             document.getElementById('mediaModalList').innerHTML = '';
+            toggleAddYoutubeForm(false);
             quickBindTargetItem = '';
+        }
+
+        function switchMediaSource(src) {
+            activeMediaSource = src;
+            document.getElementById('srcTabYoutube').className = 'source-tab' + (src === 'youtube' ? ' active' : '');
+            document.getElementById('srcTabDrive').className = 'source-tab' + (src === 'drive' ? ' active' : '');
+            document.getElementById('youtubeControls').style.display = (src === 'youtube') ? 'block' : 'none';
+            document.getElementById('driveControls').style.display = (src === 'drive') ? 'block' : 'none';
+            const modalContent = document.querySelector('#mediaModal .modal-content');
+            const listEl = document.getElementById('mediaModalList');
+            if (modalContent) modalContent.scrollTop = 0;
+            if (listEl) listEl.scrollTop = 0;
+            if (src === 'drive') {
+                switchMediaTab(activeMediaTab);
+            } else {
+                renderMediaModalList();
+            }
         }
 
         function switchMediaTab(tab) {
@@ -1659,32 +2045,84 @@
             renderMediaModalList();
         }
 
-        function renderMediaModalList() {
-            const all = getMediaList();
-            const unmapped = all.filter(m => !m.ignored && (!m.items || m.items.length === 0));
-            const mapped = all.filter(m => !m.ignored && Array.isArray(m.items) && m.items.length > 0);
-            const ignored = all.filter(m => m.ignored);
+        function renderYoutubeCategoryPills(activeVideos) {
+            const wrap = document.getElementById('ytCategoryPills');
+            wrap.innerHTML = '';
+            const counts = {};
+            let boundCount = 0;
+            activeVideos.forEach(v => {
+                const c = v.category || '其他';
+                counts[c] = (counts[c] || 0) + 1;
+                if (Array.isArray(v.items) && v.items.length > 0) boundCount++;
+            });
 
-            document.getElementById('tabMediaUnmapped').textContent = `🆕 待對應 (${unmapped.length})`;
-            document.getElementById('tabMediaMapped').textContent = `📚 已對應 (${mapped.length})`;
-            document.getElementById('tabMediaIgnored').textContent = `🚫 已忽略 (${ignored.length})`;
+            const pills = [
+                { key: '', label: `全部 (${activeVideos.length})` },
+                ...youtubeCategories.filter(c => counts[c]).map(c => ({ key: c, label: `${c} (${counts[c]})` })),
+                { key: '__BOUND__', label: `⭐ 已綁定 (${boundCount})` }
+            ];
+
+            pills.forEach(p => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'cat-pill' + (activeYoutubeCategory === p.key ? ' active' : '');
+                btn.textContent = p.label;
+                btn.onclick = function() {
+                    activeYoutubeCategory = p.key;
+                    renderMediaModalList();
+                };
+                wrap.appendChild(btn);
+            });
+        }
+
+        function renderMediaModalList() {
+            const allDrive = getMediaList();
+            const unmappedDrive = allDrive.filter(m => !m.ignored && (!m.items || m.items.length === 0));
+            const mappedDrive = allDrive.filter(m => !m.ignored && Array.isArray(m.items) && m.items.length > 0);
+            const ignoredDrive = allDrive.filter(m => m.ignored);
+
+            const allYt = getYoutubeList();
+            const activeYt = allYt.filter(v => !v.ignored);
+
+            document.getElementById('srcTabYoutube').textContent = `▶️ YouTube 教學 (${activeYt.length})`;
+            document.getElementById('srcTabDrive').textContent = `📁 我的實拍 Drive (${mappedDrive.length + unmappedDrive.length})`;
+            document.getElementById('tabMediaUnmapped').textContent = `🆕 待對應 (${unmappedDrive.length})`;
+            document.getElementById('tabMediaMapped').textContent = `📚 已對應 (${mappedDrive.length})`;
+            document.getElementById('tabMediaIgnored').textContent = `🚫 已忽略 (${ignoredDrive.length})`;
 
             let list = [];
-            if (activeMediaTab === 'unmapped') {
-                list = unmapped;
-            } else if (activeMediaTab === 'ignored') {
-                list = ignored;
-            } else {
-                const muscleVal = document.getElementById('mediaMuscleFilter').value;
-                const searchVal = document.getElementById('mediaSearchFilter').value.trim().toLowerCase();
-                list = mapped.filter(m => {
-                    if (muscleVal && m.muscle !== muscleVal) return false;
+            if (activeMediaSource === 'youtube') {
+                renderYoutubeCategoryPills(activeYt);
+                const searchVal = (document.getElementById('ytSearchFilter').value || '').trim().toLowerCase();
+                list = activeYt.filter(v => {
+                    if (activeYoutubeCategory === '__BOUND__') {
+                        if (!v.items || v.items.length === 0) return false;
+                    } else if (activeYoutubeCategory && v.category !== activeYoutubeCategory) {
+                        return false;
+                    }
                     if (searchVal) {
-                        const hay = `${m.title || ''} ${m.name || ''} ${m.note || ''} ${(m.items || []).join(' ')}`.toLowerCase();
+                        const hay = `${v.title || ''} ${v.author || ''} ${v.note || ''} ${v.category || ''} ${(v.items || []).join(' ')}`.toLowerCase();
                         if (!hay.includes(searchVal)) return false;
                     }
                     return true;
-                });
+                }).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+            } else {
+                if (activeMediaTab === 'unmapped') {
+                    list = unmappedDrive;
+                } else if (activeMediaTab === 'ignored') {
+                    list = ignoredDrive;
+                } else {
+                    const muscleVal = document.getElementById('mediaMuscleFilter').value;
+                    const searchVal = document.getElementById('mediaSearchFilter').value.trim().toLowerCase();
+                    list = mappedDrive.filter(m => {
+                        if (muscleVal && m.muscle !== muscleVal) return false;
+                        if (searchVal) {
+                            const hay = `${m.title || ''} ${m.name || ''} ${m.note || ''} ${(m.items || []).join(' ')}`.toLowerCase();
+                            if (!hay.includes(searchVal)) return false;
+                        }
+                        return true;
+                    }).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+                }
             }
 
             const container = document.getElementById('mediaModalList');
@@ -1695,9 +2133,9 @@
                 p.style.color = '#64748b';
                 p.style.fontSize = '13px';
                 p.style.padding = '20px 8px';
-                p.textContent = activeMediaTab === 'unmapped'
+                p.textContent = (activeMediaSource === 'drive' && activeMediaTab === 'unmapped')
                     ? '目前沒有待對應的新影片或照片。上傳新檔到 Google Drive 後，按上方「檢查新增」就會出現在這裡！'
-                    : '此分類目前沒有項目。';
+                    : '此分類目前沒有影片。';
                 container.appendChild(p);
                 return;
             }
