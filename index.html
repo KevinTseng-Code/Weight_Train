@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>我的重訓助手 v3.8</title>
+    <title>我的重訓助手 v3.9</title>
     
     <link rel="manifest" href="manifest.json?v=14">
     <link rel="icon" type="image/png" href="icon.png?v=14" sizes="512x512">
@@ -162,12 +162,32 @@
         .yt-add-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; margin-bottom: 10px; display: none; }
         .yt-add-box input, .yt-add-box select { width: 100%; padding: 8px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 6px; background: white; }
         .btn-add-yt { width: 100%; background: #dc2626; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+
+        /* 🧘 伸展運動計時器樣式 */
+        .stretch-card { text-align: center; padding: 28px 20px 32px 20px; display: flex; flex-direction: column; align-items: center; }
+        .stretch-phase-badge { display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: bold; background: #eff6ff; color: #1d4ed8; margin-bottom: 22px; transition: background-color 0.2s, color 0.2s; }
+        .stretch-phase-badge.prep { background: #fef3c7; color: #b45309; }
+        .stretch-phase-badge.work { background: #d1fae5; color: #047857; }
+        .stretch-phase-badge.last5 { background: #fee2e2; color: #b91c1c; }
+        .stretch-phase-badge.switch { background: #ede9fe; color: #6d28d9; }
+        .stretch-ring-wrap { position: relative; width: 228px; height: 228px; margin: 4px auto 26px auto; display: flex; align-items: center; justify-content: center; }
+        .stretch-ring-svg { width: 228px; height: 228px; transform: rotate(-90deg); }
+        .stretch-ring-bg { fill: none; stroke: #e2e8f0; stroke-width: 12; }
+        .stretch-ring-fg { fill: none; stroke: #3b82f6; stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.25s linear, stroke 0.2s ease; }
+        .stretch-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .stretch-digits { font-size: 64px; font-weight: 800; color: #0f172a; line-height: 1.05; font-variant-numeric: tabular-nums; transition: transform 0.12s ease; }
+        .stretch-digits.text-mode { font-size: 46px; }
+        .stretch-digits.pulse { transform: scale(1.08); }
+        .stretch-sub { font-size: 13px; color: #64748b; margin-top: 6px; font-weight: 600; max-width: 156px; line-height: 1.3; }
+        .btn-stretch-main { width: 100%; max-width: 260px; padding: 16px 24px; border: none; border-radius: 999px; font-size: 20px; font-weight: 800; color: white; background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 6px 16px rgba(37,99,235,0.28); cursor: pointer; letter-spacing: 2px; transition: transform 0.1s, background 0.2s; }
+        .btn-stretch-main:active { transform: scale(0.97); }
+        .btn-stretch-main.running { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 6px 16px rgba(220,38,38,0.25); }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.8</span></h2>
+        <h2>🏋️ 我的重訓助手 <span class="version-badge">v3.9</span></h2>
         <div class="header-actions">
             <span class="btn-settings-wrap">
                 <button class="btn-settings" onclick="openMediaModal()" title="動作影片庫與 Drive 同步">🎬</button>
@@ -226,7 +246,25 @@
         </div>
     </div>
 
-    <!-- ==================== 📊 畫面 2：統計報表 ==================== -->
+    <!-- ==================== 🧘 畫面 2：伸展運動 ==================== -->
+    <div id="viewStretch" class="view-section">
+        <div class="card stretch-card">
+            <div class="stretch-phase-badge" id="stretchPhaseBadge">準備開始（左右各 30 秒）</div>
+            <div class="stretch-ring-wrap">
+                <svg class="stretch-ring-svg" viewBox="0 0 220 220">
+                    <circle class="stretch-ring-bg" cx="110" cy="110" r="96"></circle>
+                    <circle class="stretch-ring-fg" id="stretchRingFg" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="stretch-center">
+                    <div class="stretch-digits" id="stretchDigits">30</div>
+                    <div class="stretch-sub" id="stretchSub">5 秒預備・30 秒 × 2</div>
+                </div>
+            </div>
+            <button type="button" class="btn-stretch-main" id="btnStretchToggle" onclick="toggleStretchTimer()">開始</button>
+        </div>
+    </div>
+
+    <!-- ==================== 📊 畫面 3：統計報表 ==================== -->
     <div id="viewReport" class="view-section">
         <div class="card">
             <h3>📅 近 7 日訓練分佈與建議</h3>
@@ -265,6 +303,7 @@
 
     <div class="bottom-nav">
         <div class="nav-item active" id="navRecord" onclick="switchTab('record')">📝 訓練紀錄</div>
+        <div class="nav-item" id="navStretch" onclick="switchTab('stretch')">🧘 伸展運動</div>
         <div class="nav-item" id="navReport" onclick="switchTab('report')">📊 統計報表</div>
     </div>
 
@@ -489,8 +528,10 @@
 
         function switchTab(tab) {
             document.getElementById('navRecord').className = (tab === 'record') ? 'nav-item active' : 'nav-item';
+            document.getElementById('navStretch').className = (tab === 'stretch') ? 'nav-item active' : 'nav-item';
             document.getElementById('navReport').className = (tab === 'report') ? 'nav-item active' : 'nav-item';
             document.getElementById('viewRecord').className = (tab === 'record') ? 'view-section active' : 'view-section';
+            document.getElementById('viewStretch').className = (tab === 'stretch') ? 'view-section active' : 'view-section';
             document.getElementById('viewReport').className = (tab === 'report') ? 'view-section active' : 'view-section';
             
             if (tab === 'report') { renderSevenDayChartAndRec(); renderPieChart(); populateReportSelect(); }
@@ -2243,6 +2284,280 @@
                 btn.disabled = false;
                 btn.textContent = '🔄 檢查 Google Drive 新增影像與影片';
             }
+        }
+
+        // ==================== 🧘 伸展運動計時器（語音倒數 + 節奏提示音） ====================
+        const STRETCH_RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.19
+        let stretchRunning = false;
+        let stretchTimeoutId = null;
+        let stretchAudioCtx = null;
+        let stretchWakeLock = null;
+        let stretchSeq = [];
+        let stretchStepIdx = 0;
+        let stretchNextTickAt = 0;
+
+        function ensureStretchAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!stretchAudioCtx) stretchAudioCtx = new AudioCtx();
+            if (stretchAudioCtx.state === 'suspended') {
+                stretchAudioCtx.resume().catch(() => {});
+            }
+            return stretchAudioCtx;
+        }
+
+        function playStretchTone(type) {
+            try {
+                const ctx = ensureStretchAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                const playBeep = (freq, startOffset, duration, gainPeak, wave) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = wave || 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + startOffset);
+                    gain.gain.setValueAtTime(0.0001, now + startOffset);
+                    gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.006);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + startOffset);
+                    osc.stop(now + startOffset + duration + 0.01);
+                };
+
+                if (type === 'tick') {
+                    // 清脆「嗒」木魚／節拍器聲（每秒一次）
+                    playBeep(820, 0, 0.055, 0.28, 'triangle');
+                    playBeep(1640, 0, 0.025, 0.08, 'sine');
+                } else if (type === 'countdown') {
+                    // 倒數 5-4-3-2-1 清晰提示音
+                    playBeep(1046.5, 0, 0.08, 0.24, 'sine');
+                } else if (type === 'start') {
+                    // 開始雙音
+                    playBeep(880, 0, 0.09, 0.26, 'sine');
+                    playBeep(1318.5, 0.09, 0.16, 0.28, 'sine');
+                } else if (type === 'switch') {
+                    // 換邊雙音
+                    playBeep(659.25, 0, 0.1, 0.26, 'sine');
+                    playBeep(987.77, 0.11, 0.18, 0.28, 'sine');
+                } else if (type === 'done') {
+                    // 循環完成三音和弦
+                    playBeep(523.25, 0, 0.12, 0.24, 'sine');
+                    playBeep(659.25, 0.12, 0.12, 0.26, 'sine');
+                    playBeep(783.99, 0.24, 0.28, 0.28, 'sine');
+                }
+            } catch (e) {
+                console.warn('伸展音效播放略過:', e);
+            }
+        }
+
+        function speakStretchCue(text, rate) {
+            if (!text || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'zh-TW';
+                utter.rate = rate || 1.12;
+                utter.pitch = 1.0;
+                utter.volume = 1.0;
+                const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+                const zhVoice = voices.find(v => /zh[-_]?TW/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
+                if (zhVoice) utter.voice = zhVoice;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                console.warn('語音提示略過:', e);
+            }
+        }
+
+        async function requestStretchWakeLock() {
+            try {
+                if ('wakeLock' in navigator && navigator.wakeLock) {
+                    stretchWakeLock = await navigator.wakeLock.request('screen');
+                }
+            } catch (e) { /* 靜默降級 */ }
+        }
+
+        function releaseStretchWakeLock() {
+            try {
+                if (stretchWakeLock) {
+                    stretchWakeLock.release();
+                    stretchWakeLock = null;
+                }
+            } catch (e) { /* 靜默降級 */ }
+        }
+
+        function buildStretchSequence() {
+            const cnDigits = { 5: '五', 4: '四', 3: '三', 2: '二', 1: '一' };
+            const seq = [];
+
+            const addSide = (sideNum) => {
+                const sideText = sideNum === 1 ? '第 1 邊' : '第 2 邊';
+                // 前 5 秒預備：五、四、三、二、開始
+                [5, 4, 3, 2, 1].forEach((n, idx) => {
+                    const isStart = (n === 1);
+                    seq.push({
+                        durationMs: 1000,
+                        style: 'prep',
+                        color: '#f59e0b',
+                        badge: `${sideText}・倒數預備`,
+                        display: isStart ? '開始' : String(n),
+                        isText: isStart,
+                        sub: isStart ? '準備進入 30 秒伸展' : `${sideText} 預備中`,
+                        speak: isStart ? '開始' : cnDigits[n],
+                        speakRate: 1.15,
+                        tone: isStart ? 'start' : 'countdown',
+                        progress: (5 - idx) / 5
+                    });
+                });
+
+                // 30 秒伸展：每秒「嗒」，第 6 秒預告「開始倒數計時」，最後 5 秒「五、四、三、二、一」
+                for (let s = 30; s >= 1; s--) {
+                    const isLast5 = s <= 5;
+                    const isPreWarn = s === 6;
+                    seq.push({
+                        durationMs: 1000,
+                        style: isLast5 ? 'last5' : 'work',
+                        color: isLast5 ? '#ef4444' : '#10b981',
+                        badge: isLast5 ? `${sideText}・最後倒數` : `${sideText}・伸展中`,
+                        display: String(s),
+                        isText: false,
+                        sub: sideNum === 1 ? '第 1 / 2 邊・保持深呼吸' : '第 2 / 2 邊・保持深呼吸',
+                        speak: isPreWarn ? '開始倒數計時' : (isLast5 ? cnDigits[s] : ''),
+                        speakRate: isPreWarn ? 1.32 : 1.15,
+                        tone: isLast5 ? 'countdown' : 'tick',
+                        progress: s / 30
+                    });
+                }
+            };
+
+            // 第 1 邊（5 秒預備 + 30 秒）
+            addSide(1);
+
+            // 換邊過渡提示（1.2 秒）
+            seq.push({
+                durationMs: 1200,
+                style: 'switch',
+                color: '#8b5cf6',
+                badge: '🔄 準備換邊',
+                display: '換邊',
+                isText: true,
+                sub: '接下來進行第 2 邊',
+                speak: '換邊',
+                speakRate: 1.1,
+                tone: 'switch',
+                progress: 1
+            });
+
+            // 第 2 邊（5 秒預備 + 30 秒）
+            addSide(2);
+
+            return seq;
+        }
+
+        function updateStretchUI(opts) {
+            const badgeEl = document.getElementById('stretchPhaseBadge');
+            const digitsEl = document.getElementById('stretchDigits');
+            const subEl = document.getElementById('stretchSub');
+            const ringEl = document.getElementById('stretchRingFg');
+
+            badgeEl.textContent = opts.badge;
+            badgeEl.className = 'stretch-phase-badge' + (opts.style ? ' ' + opts.style : '');
+            digitsEl.textContent = opts.display;
+            digitsEl.className = 'stretch-digits' + (opts.isText ? ' text-mode' : '');
+            subEl.textContent = opts.sub;
+
+            const pct = Math.max(0, Math.min(1, opts.progress));
+            ringEl.style.stroke = opts.color || '#3b82f6';
+            ringEl.style.strokeDashoffset = String(STRETCH_RING_CIRCUMFERENCE * (1 - pct));
+
+            if (opts.pulse) {
+                digitsEl.classList.add('pulse');
+                setTimeout(() => digitsEl.classList.remove('pulse'), 140);
+            }
+        }
+
+        function resetStretchUI(completedMsg) {
+            const btn = document.getElementById('btnStretchToggle');
+            btn.textContent = '開始';
+            btn.className = 'btn-stretch-main';
+            updateStretchUI({
+                badge: completedMsg ? '✅ 本輪伸展完成！' : '準備開始（左右各 30 秒）',
+                style: completedMsg ? 'work' : '',
+                color: completedMsg ? '#10b981' : '#3b82f6',
+                display: '30',
+                isText: false,
+                sub: '5 秒預備・30 秒 × 2',
+                progress: 1,
+                pulse: false
+            });
+        }
+
+        function toggleStretchTimer() {
+            if (stretchRunning) {
+                stopStretchTimer(false);
+            } else {
+                startStretchTimer();
+            }
+        }
+
+        function startStretchTimer() {
+            ensureStretchAudioContext();
+            requestStretchWakeLock();
+            stretchSeq = buildStretchSequence();
+            stretchStepIdx = 0;
+            stretchRunning = true;
+
+            const btn = document.getElementById('btnStretchToggle');
+            btn.textContent = '停止';
+            btn.className = 'btn-stretch-main running';
+
+            stretchNextTickAt = performance.now();
+            runStretchStep();
+        }
+
+        function runStretchStep() {
+            if (!stretchRunning) return;
+
+            if (stretchStepIdx >= stretchSeq.length) {
+                playStretchTone('done');
+                speakStretchCue('伸展完成', 1.05);
+                stopStretchTimer(true);
+                return;
+            }
+
+            const step = stretchSeq[stretchStepIdx];
+            updateStretchUI({
+                badge: step.badge,
+                style: step.style,
+                color: step.color,
+                display: step.display,
+                isText: step.isText,
+                sub: step.sub,
+                progress: step.progress,
+                pulse: true
+            });
+
+            if (step.tone) playStretchTone(step.tone);
+            if (step.speak) speakStretchCue(step.speak, step.speakRate);
+
+            stretchStepIdx++;
+            stretchNextTickAt += step.durationMs;
+            const delay = Math.max(20, stretchNextTickAt - performance.now());
+            stretchTimeoutId = setTimeout(runStretchStep, delay);
+        }
+
+        function stopStretchTimer(completed) {
+            stretchRunning = false;
+            if (stretchTimeoutId) {
+                clearTimeout(stretchTimeoutId);
+                stretchTimeoutId = null;
+            }
+            if (!completed && 'speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            releaseStretchWakeLock();
+            resetStretchUI(!!completed);
         }
     </script>
 </body>
